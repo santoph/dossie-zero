@@ -9,7 +9,7 @@ const USERS={'renanprata':['ClassiCarros (anúncio)','"Vendo rodas originais do 
 const FONES={'4471':['Chip pré-pago · final 4471','Ativado há 2 anos numa loja a 200 m do Estúdio Lumen. Cadastrado como "L. Moura", na semana em que ela "viajou".','o_chip']};
 const EMPRESAS={'estudiolumen':['Estúdio Lumen · registro comercial','Responsável: Sílvio Prado. Endereços: Rua Central (estúdio) e Estrada Velha, Galpão 3 (depósito). Ajudante sem registro: R. P.','o_registro'],
  'galpao3':['Imóvel · Estrada Velha, Galpão 3','Conta de luz em nome de Sílvio Prado. Consumo de madrugada quase triplicou na sexta.']};
-const EXIF={postalF:['Escaneado no Estúdio Lumen','Arquivo criado há 2 anos em LUMEN-PC. O "carimbo de Lisboa" foi colado por cima de um carimbo de MG.','o_postal'],
+const EXIF={camPraca:['Câmera residencial · canal 02','Sexta 20:44. Aponta para o ponto de ônibus da Praça.'],postalF:['Escaneado no Estúdio Lumen','Arquivo criado há 2 anos em LUMEN-PC. O "carimbo de Lisboa" foi colado por cima de um carimbo de MG.','o_postal'],
  fotoJanela:['Celular Aurora A14','Sem GPS. Hora: 02:11. Mesmo modelo cadastrado no perfil de motorista de renan.corridas.','o_camera'],
  blocos:['Câmera Lumi 500 · nº de série 0381','Mesma câmera da caixa "L.M.". Data gravada: dois dias depois da "viagem" da Lívia.'],
  ultima:['Celular de Nina','Sexta 21:07 · GPS: Estrada Velha, km 4. Flash desligado: ela fotografou escondida.']};

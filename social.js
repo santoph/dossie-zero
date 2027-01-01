@@ -1,6 +1,6 @@
 // Retrato melhorado: stories com barra, comentários, perfis, explorar e directs
 (()=>{
-const FACE={'nina.alves':'nina','raissa.clicks':'raissa','raissa.m':'raissa','silvio.lumen':'silvio','bruno_drums':'bruno','livia.fotografa':'livia-rosto','lucia.moura':0,'renan.corridas':0};
+const FACE={'nina.alves':'nina','raissa.clicks':'raissa','raissa.m':'raissa','silvio.lumen':'silvio','bruno_drums':'bruno','livia.fotografa':'livia-rosto','lucia.moura':'lucia-rosto','renan.corridas':'renan-rosto'};
 const rosto=(n,i=0)=>FACE[n]&&ST.caso==='nina'?`<span class="av" aria-hidden="true">${foto(FACE[n])}</span>`:av(n,i);
 const BIO={nina:{'nina.alves':['Fotografia 📷 · mãe da Pipoca','842','391',['raissa.clicks','lucia.moura','livia.fotografa','silvio.lumen']],
  'silvio.lumen':['Diretor @ Estúdio Lumen. A luz certa revela tudo.','1.204','88',['nina.alves','livia.fotografa','raissa.clicks','renan.corridas']],
@@ -21,6 +21,12 @@ const DMS={nina:[['renan.corridas',[['ela','há 2 semanas','Oi! Agora sou eu que
  ['raissa.clicks',[['ela','sex 22:40','amiga chegou?'],['ela','sex 23:30','vou apagar o que postei. não pergunta.'],['ela','sáb 02:15','me perdoa']]],
  ['livia.fotografa',[['ela','há 2 anos','o tio do volante vive perguntando onde eu moro, estranho né'],['eu','há 2 anos','que tio?'],['ela','há 2 anos','deixa pra lá. te conto segunda']]],
  ['semrosto_',[['ela','qui 03:00','apaga a luz antes de olhar pela janela']]]]};
+NINA_POSTS.push({t:'lucia.moura',s:'há 5 dias',c:'Deixo o café pronto, caso ela chegue.',img:foto('lucia','Lúcia na cozinha de casa')},
+ {t:'renan.corridas',s:'há 1 semana',c:'Rodando até tarde. Chamou, busquei. 🚗',img:foto('renan','Renan no carro, à noite')});
+const NC=CASOS.find(c=>c.id==='nina');
+NC.fotos.push({d:'sex 20:44',t:'Câmera da praça',id:'camPraca',svg:foto('praca','Câmera de segurança: sedã prata parado na praça')+'<p class="mut">Enviada pela Sandra. A placa estourou na luz.</p>'},
+ {d:'sex 20:44',t:'Câmera da praça (ampliada)',id:'camZoom',svg:foto('praca-zoom','Carro prata ampliado')});
+NC.provas.push('camPraca','camZoom');
 const chave=x=>x.t+'|'+x.s;
 const cartaoBase=cartaoPost;cartaoPost=function(x){const p=cartaoBase(x);const a=p.querySelector('.cab .av');if(a)a.outerHTML=rosto(x.t);
  const l=COM[ST.caso]?.[chave(x)];if(l)p.append(bt(`Ver os ${l.length} comentários`,()=>folha('Comentários',...l.map(([n,t])=>bt(`${rosto(n)}<span><b>${n}</b> ${t}</span>`,()=>perfilRede(n),'coment'))),'vercom'));return p};
