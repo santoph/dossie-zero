@@ -122,4 +122,5 @@ body[data-tela=home] #app{padding-bottom:12px}body[data-tela=home] .tela-ini{min
 .barras{display:flex;gap:4px}.barras i{flex:1;height:3px;border-radius:2px;background:#555}.barras i.foi{background:#fff}.barras i.agora{background:linear-gradient(90deg,#fff 60%,#555 60%)}
 .story.toque{display:block;width:100%;padding:0;border:0;background:none;color:#fff}
 .buscar{width:100%;padding:10px 14px;border-radius:12px;border:0;background:#1c1c20;color:#fff;font:inherit;margin-bottom:10px}
+.lupa-foto svg,.lupa-foto img{width:100%;border-radius:12px}
 #cheia{display:none!important}
