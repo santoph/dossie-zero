@@ -59,7 +59,7 @@ render=function(){fechar();renderToque();const t=ST.tela,c=C();if(!c)return;
  const ent=app.querySelector('.entrada');if(ent){ent.removeAttribute('aria-hidden');tocavel(ent,()=>t==='chat'?toast('Escolha uma das respostas acima.'):toast('Enviar daqui entregaria que o aparelho está com você.'))}
  if(t==='foto')app.querySelectorAll('.photo>img,.photo .zoom img').forEach(i=>tocavel(i,()=>ampliar(i.getAttribute('src'),c.fotos[ST.arg].t)));
  if(t==='foto'){const s=app.querySelector('.photo>svg');if(s)tocavel(s,()=>{const g=s.cloneNode(true);g.classList.add('grande');folha(c.fotos[ST.arg].t,g)})}
- if(t==='cam'){const v=app.querySelector('.visor');app.append(bt('',()=>{v.classList.remove('flash');void v.offsetWidth;v.classList.add('flash');toast('Foto descartada. Zero não deixa rastro.')},'obturador'));app.lastChild.setAttribute('aria-label','Tirar foto')}
+ if(t==='cam'){const v=app.querySelector('.visor');app.append(bt('',()=>{v.classList.remove('flash');void v.offsetWidth;v.classList.add('flash');toast('Foto descartada. Ghost não deixa rastro.')},'obturador'));app.lastChild.setAttribute('aria-label','Tirar foto')}
  if(t==='dossie')app.querySelectorAll('.pin').forEach(el=>{const nome=el.querySelector('b').textContent;tocavel(el,()=>folha('Prova',`<p class="texto">${nome}</p><p class="mut">Use na acusação. São necessárias 3 provas decisivas.</p>`))});
  app.querySelector('.pontos')?.remove()};
 render();

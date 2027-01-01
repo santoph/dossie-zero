@@ -2,7 +2,7 @@
 const M=(t,s,c,id)=>({t,s,c,id});
 const EXTRAS={
 nina:{hora:'08:14',dia:'sábado',pin:'2021',lock:'Caio: "O código é o ano em que ela adotou a Pipoca."',wall:'🐶 Pipoca & eu · desde 2021',
- intro:'Nina Alves não voltou para casa. Você entrou no caso como Zero.',
+ intro:'Nina Alves não voltou para casa. Você entrou no caso como Ghost.',
  mail:[M('Comprovante do álbum','Dona Célia · quinta','Nina, segue o que pedi: paguei R$ 1.800 pelo álbum. O Sílvio mandou fazer o Pix na conta PESSOAL dele, não na do estúdio. É normal?','cliente'),
   M('Escala do casamento','Estúdio Lumen · sexta 16:02','Sábado: Nina na fotografia principal. Raíssa de folga.'),
   M('Você ganhou um cupom!','LojaFlash · quarta','50% em cartões de memória. Só hoje.')],

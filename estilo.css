@@ -109,4 +109,6 @@ body[data-caso=nina]::after{content:'';position:fixed;inset:0;pointer-events:non
 body[data-caso=nina] .apps{row-gap:8px}body[data-caso=nina] .apps .ic{width:52px;height:52px}body[data-caso=nina] .widgets .wid{min-height:0;padding-top:8px;padding-bottom:8px}body[data-caso=nina] .widgets .cal{font-size:9px;line-height:1.35}
 /* início ocupa a tela toda, dock no rodapé */
 body[data-tela=home] #app{padding-bottom:12px}body[data-tela=home] .tela-ini{min-height:calc(100vh - 62px)}body[data-tela=home] .tela-ini .busca{margin-top:auto}
+.ghost-card{display:flex;gap:12px;align-items:center}.ghost-mini{width:56px;height:56px;flex:none;border-radius:50%;overflow:hidden}
+.ghost-rosto{width:150px;margin:0 auto 12px;border-radius:24px;overflow:hidden}
 #cheia{display:none!important}
