@@ -35,7 +35,7 @@ function opcoes(){const c=C(),p=P(),m=est(),d=document.createElement('div');d.cl
  return d}
 TELAS.maya=function(){const m=est();atualiza();
  app.innerHTML='';app.append(bt('‹ Início',()=>ir('home'),'mvoltar'),bt('<span class="mfoto"><img src="img/maya-rosto.jpg" alt=""></span><span><b>Inv. Maya Nogueira</b><br><span class="mut">Polícia Civil · sua parceira</span></span>',()=>folha('Inv. Maya Nogueira',h('<img class="mgrande" src="img/maya.jpg" alt="Maya na porta da delegacia, à noite">')),'mtopo'));
- m.msgs.forEach(([eu,t])=>{const b=h(`<div class="mmsg${eu?' eu':''}"></div>`);b.textContent=t;if(!eu&&VOZ[t])b.append(bt('🔊 ouvir',()=>falar(t),'ouvir'));app.append(b)});
+ m.msgs.forEach(([eu,t])=>{const b=h(`<div class="mmsg${eu?' eu':''}"></div>`);b.textContent=t;app.append(b)});
  app.append(opcoes());m.lidas=m.msgs.length;salvar();setTimeout(()=>scrollTo(0,document.body.scrollHeight),0)};
 APPS.maya=['Maya',()=>'<span class="ic mayaic"><img src="img/maya-rosto.jpg" alt=""></span>'];
 const ant=render;render=function(){ant();const c=C();if(!c||ST.tela!=='home')return;const p=P();if(!p.livre)return;
