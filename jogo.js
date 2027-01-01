@@ -42,7 +42,7 @@ let vistas=0;
 
 const TELAS={
 menu(){const feitos=CASOS.filter(c=>ST.casos[c.id]?.fim).length;
- app.append(h(`<div class="hero"><p class="kick">Você é Ghost, detetive hacker</p><h1>Dossiê <em>Zero</em></h1><div class="tape"></div><p class="mut">Cada caso é um celular com uma verdade escondida. Vasculhe, reúna provas e só então acuse. Tudo aqui é fictício.</p><div class="bar" style="margin-top:14px"><i style="width:${feitos/CASOS.length*100}%"></i></div><p class="mut">${feitos} de ${CASOS.length} casos resolvidos</p></div>`));
+ app.append(h(`<div class="hero"><p class="kick">Você é Ghost, detetive hacker</p><h1>Dossiê <em>Nobody</em></h1><div class="tape"></div><p class="mut">Cada caso é um celular com uma verdade escondida. Vasculhe, reúna provas e só então acuse. Tudo aqui é fictício.</p><div class="bar" style="margin-top:14px"><i style="width:${feitos/CASOS.length*100}%"></i></div><p class="mut">${feitos} de ${CASOS.length} casos resolvidos</p></div>`));
  CASOS.forEach((c,i)=>{const s=ST.casos[c.id];const chip=s?.fim?`<span class="chip ok">Resolvido · ${s.fim} pontos</span>`:s?.hist.length?'<span class="chip go">Continuar</span>':'<span class="chip">Abrir caso</span>';
   app.append(bt(`<span class="capa">${c.capa}</span><span class="info"><span class="kick">Caso ${i+1} · ${c.nivel}</span><h2>${c.titulo}</h2><span class="mut" style="display:block">${c.resumo}</span>${chip}</span>`,()=>{ST.caso=c.id;P();ir(P().hist.length?'home':'chat')},'case'))})},
 lock(){const c=C(),p=P();topo('Bloqueado','menu');let dig='';
