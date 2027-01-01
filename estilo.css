@@ -111,4 +111,8 @@ body[data-caso=nina] .apps{row-gap:8px}body[data-caso=nina] .apps .ic{width:52px
 body[data-tela=home] #app{padding-bottom:12px}body[data-tela=home] .tela-ini{min-height:calc(100vh - 62px)}body[data-tela=home] .tela-ini .busca{margin-top:auto}
 .ghost-card{display:flex;gap:12px;align-items:center}.ghost-mini{width:56px;height:56px;flex:none;border-radius:50%;overflow:hidden}
 .ghost-rosto{width:150px;margin:0 auto 12px;border-radius:24px;overflow:hidden}
+.anonmsg{background:#14070a;border-left:3px solid #ff2b36;border-radius:0 14px 14px 0;padding:10px 14px;margin:14px 0 10px;font-family:ui-monospace,monospace;font-size:14px}
+.anonmsg small{display:block;color:#ff6b72;margin-bottom:4px}.anonmsg .code{color:#5dfc9b;font-size:18px;letter-spacing:3px}
+.passo{display:block;background:#15151a;border:1px solid #2a2a33;border-radius:16px;padding:14px;margin-bottom:12px}
+.passo input{letter-spacing:.15em}.pedaco{display:block;width:100%;text-align:left;margin-top:8px}.pedaco.on{border-color:var(--ac);opacity:.7}
 #cheia{display:none!important}

@@ -97,7 +97,7 @@ const ACUSA={};
 const EXTRA_Q={nina:[['Por que ele fez isso?',['Nina ia expor o desvio e descobrir o que houve com Lívia','Ciúme de um fim de namoro','Disputa por um trabalho de casamento'],0],['Onde ela está?',['No Estúdio Lumen','No Galpão 3, Estrada Velha','Na casa do ex'],1]]};
 TELAS.acusar=function(){const c=C(),p=P();topo('Acusação','home');
  if(p.fim){const n=p.fim>=90?3:p.fim>=60?2:1;app.append(h(`<div class="card" style="text-align:center"><span class="stamp">Caso encerrado</span><h2 style="font-size:40px;color:var(--ac)">${'★'.repeat(n)}${'☆'.repeat(3-n)}</h2><p><b>${p.fim} pontos</b></p><p style="margin-top:10px;text-align:left">${c.final}</p></div>`),bt('Voltar aos casos',()=>ir('menu'),'pri'),bt('Jogar este caso de novo',()=>{delete ST.casos[c.id];delete ACUSA[c.id];vistas=0;salvar();ir('chat')},'card'));return}
- const qtd=c.id==='nina'?5:3,qs=EXTRA_Q[c.id]||[];
+ const qtd=c.qtd||(c.id==='nina'?5:3),qs=EXTRA_Q[c.id]||[];
  if(p.provas.length<qtd){app.append(h(`<div class="card"><h3>Ainda é cedo</h3><p class="mut">Você tem ${p.provas.length} de ${qtd} provas. Continue vasculhando o celular.</p></div>`));return}
  const a=ACUSA[c.id]||(ACUSA[c.id]={quem:null,r:[],provas:[]});a.provas=a.provas.filter(x=>p.provas.includes(x));
  const opc=(html,on,fn)=>{const b=bt(`<i class="marcador">${on?'✓':''}</i>${html}`,()=>{fn();const y=scrollY;render();scrollTo(0,y)},'card pick'+(on?' sel':''));b.setAttribute('aria-pressed',on);return b};
@@ -108,7 +108,7 @@ TELAS.acusar=function(){const c=C(),p=P();topo('Acusação','home');
   if(a.quem===null||qs.some((_,q)=>a.r[q]===undefined)){toast('Responda todas as perguntas');return}
   if(a.provas.length!==qtd){toast(`Escolha ${qtd} provas`);return}
   const certas=a.provas.filter(x=>c.provas.includes(x)).length;
-  const erro=a.quem!==c.culpado?'A acusação não se sustenta. Enquanto isso, o tempo passa.':qs.some((x,q)=>a.r[q]!==x[2])?'O nome fecha, mas a história não. Revise motivo e local.':certas<qtd?`Só ${certas} de ${qtd} provas são decisivas.`:'';
+  const erro=a.quem!==c.culpado?'A acusação não se sustenta. Enquanto isso, o tempo passa.':qs.some((x,q)=>a.r[q]!==x[2])?'O nome fecha, mas a história não. Revise motivo e local.':certas<qtd?`Só ${certas} de ${qtd} provas são decisivas.`:(c.exige||[]).some(x=>!a.provas.includes(x))?'Você não provou como a segunda pessoa entra na história.':'';
   if(erro){p.erros++;salvar();toast(erro);return}
   p.fim=Math.max(10,100-p.dicas*10-p.erros*15-(p.dicas_hack?10:0)-(p.errouQ||0)*3);salvar();render();scrollTo(0,0)},'pri envia'))};
 
