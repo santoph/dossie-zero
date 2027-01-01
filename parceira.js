@@ -1,6 +1,5 @@
 // a parceira: Investigadora Maya Nogueira, Polícia Civil
 const MAYA={
- rosto:`<svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="#101a2b"/><path d="M26 62C22 26 40 12 62 12s38 16 32 54l8 24H20Z" fill="#241710"/><path d="M14 120c3-24 18-32 34-35h24c16 3 31 11 34 35Z" fill="#14161c"/><path d="M50 74h20v16c-6 8-14 8-20 0Z" fill="#a9714f"/><path d="M60 28c16 0 24 12 24 28S73 86 60 86 36 72 36 56s8-28 24-28Z" fill="#c08560"/><path d="M34 52c4-22 18-30 30-28 14 1 22 10 23 28-12-3-20-9-25-18-6 10-16 16-28 18Z" fill="#241710"/><path d="M47 55h8M66 55h8" stroke="#241710" stroke-width="3.5" stroke-linecap="round"/><path d="M53 72q7 4 14 0" stroke="#7c3f33" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M80 96l10 4-2 12-8 6-8-6-2-12Z" fill="#d9ae45"/></svg>`,
  oi:{nina:['Sr. Zero? Investigadora Maya Nogueira, Polícia Civil. Não pergunte como achei seu contato.','O caso da Lívia parou na minha mesa como "saiu porque quis". Eu não acredito.','Você entra no celular. Eu cuido da rua. O que você achar aí não vale como prova sozinho: eu preciso de caminho para pedir ao juiz.'],
   vazamento:['Maya de novo. A empresa quer achar um culpado até sexta, e culpado rápido costuma ser o errado.','Anote sempre horário e origem de cada coisa. Sem isso a prova morre na audiência.'],
   quadro:['Cidade pequena, quadro sumido e todo mundo com opinião. Sou eu, Maya.','Não me traga fofoca. Traga horário, dinheiro e quem tinha a chave.']},
@@ -35,10 +34,10 @@ function opcoes(){const c=C(),p=P(),m=est(),d=document.createElement('div');d.cl
  if(p.dicas<c.dicas.length)d.append(bt('Estou travado (−10 pontos)',()=>{minha('Estou travado.');dela(c.dicas[p.dicas++]);roda()},'trava'));
  return d}
 TELAS.maya=function(){const m=est();atualiza();
- app.innerHTML='';app.append(bt('‹ Início',()=>ir('home'),'mvoltar'),h(`<div class="mtopo"><span class="mfoto">${MAYA.rosto}</span><div><b>Inv. Maya Nogueira</b><br><span class="mut">Polícia Civil · sua parceira</span></div></div>`));
+ app.innerHTML='';app.append(bt('‹ Início',()=>ir('home'),'mvoltar'),bt('<span class="mfoto"><img src="img/maya-rosto.jpg" alt=""></span><span><b>Inv. Maya Nogueira</b><br><span class="mut">Polícia Civil · sua parceira</span></span>',()=>folha('Inv. Maya Nogueira',h('<img class="mgrande" src="img/maya.jpg" alt="Maya na porta da delegacia, à noite">')),'mtopo'));
  m.msgs.forEach(([eu,t])=>{const b=h(`<div class="mmsg${eu?' eu':''}"></div>`);b.textContent=t;if(!eu&&VOZ[t])b.append(bt('🔊 ouvir',()=>falar(t),'ouvir'));app.append(b)});
  app.append(opcoes());m.lidas=m.msgs.length;salvar();setTimeout(()=>scrollTo(0,document.body.scrollHeight),0)};
-APPS.maya=['Maya',()=>ic('#1d3358','#0a1220',`<g transform="scale(.5)">${MAYA.rosto.replace(/<\/?svg[^>]*>/g,'')}</g>`)];
+APPS.maya=['Maya',()=>'<span class="ic mayaic"><img src="img/maya-rosto.jpg" alt=""></span>'];
 const ant=render;render=function(){ant();const c=C();if(!c||ST.tela!=='home')return;const p=P();if(!p.livre)return;
  const novas=atualiza();const g=app.querySelector('.apps');if(g&&!p.fim){const n=naoLidas();g.prepend(icone('maya',n));if(novas)toast('Maya mandou mensagem')}
  else if(g)g.prepend(icone('maya',naoLidas()))};

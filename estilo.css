@@ -132,4 +132,5 @@ body[data-tela=home] #app{padding-bottom:12px}body[data-tela=home] .tela-ini{min
 .mmsg{max-width:84%;width:fit-content;background:#1c2433;color:#eef;border-radius:16px 16px 16px 4px;padding:9px 12px;margin:6px 0;font-size:14px;line-height:1.4}
 .mmsg.eu{margin-left:auto;background:#2457c5;border-radius:16px 16px 4px 16px}
 .mopc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 40px}.mopc button{border:1px solid #35507a;background:#101826;color:#cfe0ff;border-radius:20px;padding:9px 13px;font-size:13px}.mopc .trava{border-color:#7a5a1f;color:#ffd58a}
+button.mtopo{background:none;border:0;color:inherit;text-align:left;padding:0}.mfoto img,.mayaic img{width:100%;height:100%;object-fit:cover;display:block}.mayaic{overflow:hidden;padding:0}.mgrande{width:100%;border-radius:14px;display:block}
 #cheia{display:none!important}
