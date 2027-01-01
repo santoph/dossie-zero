@@ -54,7 +54,7 @@ f('dom','Pipoca dormindo',im('pipoca','filter:brightness(.6) sepia(.3)'));f('qui
 N.mapa=[['sex 18:05','Estúdio Lumen','Saída registrada'],['sex 19:38','Casa','Recebe ligação do final 4471'],['sex 20:31','Carro prata visto saindo do centro','compartilhado por vizinho'],['sex 20:44','Ponto de ônibus da Praça','parado 6 min'],['sex 20:58','Estrada Velha, km 4','em movimento, como passageira'],['sex 21:04','Galpão 3','conectou ao Wi-Fi GALPAO3'],['sex 21:16','Galpão 3','desligamento manual'],['sáb 01:10','Aparelho religado no Estúdio Lumen','alguém deixou o celular na bolsa']];
 N.banco=[['qui 09:12','Pix recebido · L. MOURA','R$ 0,01 · mensagem: "o G3"','pix'],['qui 14:40','Padaria','− R$ 9,50'],['sex 16:00','Padaria','− R$ 12,00'],['sex 20:46','Aplicativo de corrida','cancelada pelo passageiro'],['sex 23:52','Tentativa de acesso','bloqueada · LUMEN-PC']];
 N.extra.push({precisa:'albumLM',label:'A Lívia não viajou. Ela esteve no mesmo galpão.',msgs:['Meu Deus. A mãe dela mora duas ruas daqui.','Dois anos... e ele mandando mensagem como se fosse ela?','Acha a minha irmã. Por favor. Agora.']});
-N.intro='Nina Alves não voltou para casa. Dois anos atrás, outra fotógrafa do mesmo estúdio "se mudou" sem se despedir. Você é Ghost.';
+N.intro='Nina Alves não voltou para casa. Dois anos atrás, outra fotógrafa do mesmo estúdio "se mudou" sem se despedir. Você é o Sr. Zero.';
 N.ameaca='Eu sei que não é ela mexendo. Eu conheço o jeito que ela toca na tela.';
 N.provas.push('isca','fotoJanela','rua','nunca','outra','janela','certidao','helena','acesso','cartaoLM','albumLM','horarios','pix','agendaS','blocos','reflexo','armario','postalF','portugal','postal','tinha','luz','celia','camera','dormindo','d1','d2','rota');
 N.final='Sílvio Prado atraiu Nina com o número que ninguém conhecia. Há dois anos fez o mesmo com Lívia Moura, e depois passou a escrever no lugar dela. Nina foi encontrada viva na sala trancada do Galpão 3, às 06h12. No fundo do depósito, a polícia achou o casaco de Lívia ainda no prego. O caso dela foi reaberto. Na parede havia uma terceira foto, em branco, com uma etiqueta: R.';
@@ -85,7 +85,7 @@ const META={
  'Vem no galpão 21h. Vem sozinha. É sobre o Bruno.':'Número pré-pago, final 4471. Ativado há dois anos, na semana em que Lívia "viajou".',
  'Fechei o estúdio. Bom fim de semana a todos.':'Enviada com o aparelho em movimento, fora do estúdio.',
  'NINA ATENDE':'Entregue, não lida.'};
-const analisavel=(el,titulo,extra)=>tocavel(el,()=>{const c=el.cloneNode(true);c.querySelectorAll('button').forEach(b=>b.remove());c.removeAttribute('role');c.removeAttribute('tabindex');c.classList.remove('toca','new');c.style.animationDelay='';folha(titulo,c,extra&&`<p class="kick">Análise do GhostKit</p><p class="mut">${extra}</p>`)});
+const analisavel=(el,titulo,extra)=>tocavel(el,()=>{const c=el.cloneNode(true);c.querySelectorAll('button').forEach(b=>b.remove());c.removeAttribute('role');c.removeAttribute('tabindex');c.classList.remove('toca','new');c.style.animationDelay='';folha(titulo,c,extra&&`<p class="kick">Análise do ZeroKit</p><p class="mut">${extra}</p>`)});
 const renderTudo=render;
 render=function(){renderTudo();if(!C()||['menu','lock','hack','perguntas','acusar','home'].includes(ST.tela))return;
  app.querySelectorAll('.chat .msg').forEach(el=>{const achou=Object.keys(META).find(k=>el.textContent.includes(k));analisavel(el,'Detalhes da mensagem',achou?META[achou]:ST.tela==='thread'?'Enviada pelo celular. Nada de incomum nos dados da mensagem.':'Conversa entre você e o cliente.')});
@@ -113,7 +113,7 @@ TELAS.acusar=function(){const c=C(),p=P();topo('Acusação','home');
   p.fim=Math.max(10,100-p.dicas*10-p.erros*15-(p.dicas_hack?10:0)-(p.errouQ||0)*3);salvar();render();scrollTo(0,0)},'pri envia'))};
 
 // intrusões: quem está do outro lado percebe que você está olhando
-const INTRUSAO={nina:[[3,'EU ESTOU VENDO VOCÊ, GHOST.'],[6,'VOCÊ ABRIU AS FOTOS DELA.'],[9,'ELA AINDA RESPIRA. POR ENQUANTO.']]};
+const INTRUSAO={nina:[[3,'EU ESTOU VENDO VOCÊ, SR. ZERO.'],[6,'VOCÊ ABRIU AS FOTOS DELA.'],[9,'ELA AINDA RESPIRA. POR ENQUANTO.']]};
 function intrusao(texto){const d=h('<div class="intrusao" role="alertdialog" aria-label="Aparelho invadido"><p class="kick">conexão remota · LUMEN-PC</p><h2></h2></div>');d.append(bt('Cortar conexão',()=>d.remove()));document.body.append(d);
  let i=0;const t=setInterval(()=>{d.querySelector('h2').textContent=texto.slice(0,++i);if(i>=texto.length)clearInterval(t)},60);try{navigator.vibrate?.([120,80,120,80,400])}catch(e){}}
 const renderEscuro=render;

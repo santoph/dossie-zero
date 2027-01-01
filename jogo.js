@@ -42,7 +42,7 @@ let vistas=0;
 
 const TELAS={
 menu(){const feitos=CASOS.filter(c=>ST.casos[c.id]?.fim).length;
- app.append(h(`<div class="hero"><p class="kick">Você é Ghost, detetive hacker</p><h1>Dossiê <em>Nobody</em></h1><div class="tape"></div><p class="mut">Cada caso é um celular com uma verdade escondida. Vasculhe, reúna provas e só então acuse. Tudo aqui é fictício.</p><div class="bar" style="margin-top:14px"><i style="width:${feitos/CASOS.length*100}%"></i></div><p class="mut">${feitos} de ${CASOS.length} casos resolvidos</p></div>`));
+ app.append(h(`<div class="hero"><p class="kick">Você é o Sr. Zero, detetive hacker</p><h1>Dossiê <em>Nobody</em></h1><div class="tape"></div><p class="mut">Cada caso é um celular com uma verdade escondida. Vasculhe, reúna provas e só então acuse. Tudo aqui é fictício.</p><div class="bar" style="margin-top:14px"><i style="width:${feitos/CASOS.length*100}%"></i></div><p class="mut">${feitos} de ${CASOS.length} casos resolvidos</p></div>`));
  CASOS.forEach((c,i)=>{const s=ST.casos[c.id];const chip=s?.fim?`<span class="chip ok">Resolvido · ${s.fim} pontos</span>`:s?.hist.length?'<span class="chip go">Continuar</span>':'<span class="chip">Abrir caso</span>';
   app.append(bt(`<span class="capa">${c.capa}</span><span class="info"><span class="kick">Caso ${i+1} · ${c.nivel}</span><h2>${c.titulo}</h2><span class="mut" style="display:block">${c.resumo}</span>${chip}</span>`,()=>{ST.caso=c.id;P();ir(P().hist.length?'home':'chat')},'case'))})},
 lock(){const c=C(),p=P();topo('Bloqueado','menu');let dig='';
@@ -50,8 +50,8 @@ lock(){const c=C(),p=P();topo('Bloqueado','menu');let dig='';
  const dots=f.querySelector('.dots'),k=h('<div class="keys"></div>');
  const abre=()=>{p.livre=1;salvar();toast('Aparelho desbloqueado');ir('home')};
  ['1','2','3','4','5','6','7','8','9','⌫','0'].forEach(n=>k.append(bt(n,()=>{dig=n==='⌫'?dig.slice(0,-1):(dig+n).slice(0,4);dots.textContent='●'.repeat(dig.length)+'○'.repeat(4-dig.length);if(dig.length===4){if(dig===c.pin)abre();else{toast('Código incorreto');dig='';dots.textContent='○○○○'}}})));
- f.append(k);app.append(f,h(`<div class="card" style="margin-top:14px"><p class="kick">Pista</p>${c.lock}</div>`),bt('Invadir com o GhostKit (custa 10 pontos)',()=>ir('hack'),'card'))},
-hack(){const c=C(),p=P();topo('GhostKit','lock');const log=[];
+ f.append(k);app.append(f,h(`<div class="card" style="margin-top:14px"><p class="kick">Pista</p>${c.lock}</div>`),bt('Invadir com o ZeroKit (custa 10 pontos)',()=>ir('hack'),'card'))},
+hack(){const c=C(),p=P();topo('ZeroKit','lock');const log=[];
  const d=h(`<div><p class="mut" style="margin-bottom:8px">Quebre o código de 4 dígitos. Verde: dígito no lugar certo. Amarelo: dígito certo no lugar errado.</p><div class="term">zero@kit:~$ forçar --alvo aparelho\naguardando tentativa...</div><form><input type="text" id="tent" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Tentativa"><button class="pri">Testar código</button></form></div>`);
  const t=d.querySelector('.term'),inp=d.querySelector('input');
  d.querySelector('form').onsubmit=e=>{e.preventDefault();const v=inp.value.trim();if(!/^\d{4}$/.test(v)){toast('Digite 4 números');return}
@@ -80,7 +80,7 @@ pc(){const c=C();topo(c.pcNome,'home');const l=h('<div class="laptop"><div class
 arquivos(){topo('Documentos','pc');C().pc.arquivos.forEach(x=>app.append(item(x)));app.append(h(`<div class="card"><b>${C().pc.cifra[0]}</b><p class="mut">Arquivo cifrado. Só o terminal abre.</p></div>`));dock()},
 lixeira(){topo('Lixeira','pc');const p=P();C().pc.lixeira.forEach((x,i)=>{const ch=ST.caso+':lx:'+i;p.abertas.includes(ch)?app.append(item(x)):app.append(bt(`<b>${x.t}</b><br><span class="mut">${x.s} · tocar para restaurar</span>`,()=>{p.abertas.push(ch);salvar();render();toast('Arquivo restaurado')},'card'))});dock()},
 pcweb(){topo('Navegador do notebook','pc');C().pc.web.forEach(x=>app.append(item(x)));dock()},
-term(){const c=C(),p=P();topo('Terminal','pc');const [nome,cod,n,claro]=c.pc.cifra;p.term=p.term||['GhostKit 2.0. Digite ajuda.'];
+term(){const c=C(),p=P();topo('Terminal','pc');const [nome,cod,n,claro]=c.pc.cifra;p.term=p.term||['ZeroKit 2.0. Digite ajuda.'];
  const t=h('<div class="term"></div>');t.textContent=p.term.join('\n');app.append(t);
  const run=cmd=>{const [a,b]=cmd.toLowerCase().split(/\s+/);let r;
   if(a==='ajuda')r='ls · cat '+nome+' · decifrar NUMERO · limpar';

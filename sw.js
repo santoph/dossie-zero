@@ -1,4 +1,4 @@
-const VERSAO='dz-055f7eb3b7';
+const VERSAO='dz-a835e1de9f';
 const LISTA=['./','casos.js','estilo.css','estilo.js','extras.js','ghost.js','imagens.js','img/bruno.jpg','img/caio.jpg','img/casaco.jpg','img/casamento.jpg','img/chaveiro.jpg','img/clinica.jpg','img/cobertor.jpg','img/danca.jpg','img/fogueira.jpg','img/galpao.jpg','img/janela-zoom.jpg','img/janela.jpg','img/jogo.jpg','img/livia-rosto.jpg','img/livia.jpg','img/moto.jpg','img/museu.jpg','img/nina.jpg','img/ninapipoca.jpg','img/pipoca.jpg','img/porta3.jpg','img/praia.jpg','img/raissa.jpg','img/reflexo.jpg','img/serra.jpg','img/show.jpg','img/silvio.jpg','img/sofa.jpg','img/tv.jpg','index.html','ios.css','ios.js','jogo.js','musica.js','nav.js','nina2.js','rede.js','toques.js'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(VERSAO).then(c=>c.addAll(LISTA.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==VERSAO).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
