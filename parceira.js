@@ -41,4 +41,11 @@ APPS.maya=['Maya',()=>'<span class="ic mayaic"><img src="img/maya-rosto.jpg" alt
 const ant=render;render=function(){ant();const c=C();if(!c||ST.tela!=='home')return;const p=P();if(!p.livre)return;
  const novas=atualiza();const g=app.querySelector('.apps');if(g&&!p.fim){const n=naoLidas();g.prepend(icone('maya',n));if(novas)toast('Maya mandou mensagem')}
  else if(g)g.prepend(icone('maya',naoLidas()))};
+// Maya em todas as telas dos casos e no menu
+const flutua=render;render=function(){flutua();document.querySelector('.maya-bola')?.remove();const c=C();if(!c||['menu','maya'].includes(ST.tela))return;if(ST.tela==='home'&&app.querySelector('.apps'))return;
+ const m=est(),n=m.vistos.length?naoLidas():MAYA.oi[c.id].length;
+ const x=bt(`<img src="img/maya-rosto.jpg" alt="">${n?`<i>${n}</i>`:''}`,()=>ir('maya'),'maya-bola');x.setAttribute('aria-label','Falar com a Maya');document.body.append(x)};
+const menuAntes=TELAS.menu;TELAS.menu=function(){menuAntes();const alvo=app.querySelector('.ghost-card')||app.querySelector('.hero');if(!alvo)return;
+ alvo.after(bt('<span class="ghost-mini mayamini"><img src="img/maya-rosto.jpg" alt=""></span><span><b>INV. MAYA</b><br><span class="mut">Sua parceira nos três casos</span></span>',()=>folha('Inv. Maya Nogueira',h('<div><img class="mgrande" src="img/maya.jpg" alt="Maya na porta da delegacia, à noite"><p class="texto">Investigadora da Polícia Civil. Trabalha com você em todos os casos: abra um deles e toque na foto dela.</p></div>')),'card ghost-card'))};
+render();
 })();
