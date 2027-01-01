@@ -1,0 +1,44 @@
+body:not([data-tela=menu]){font-family:-apple-system,system-ui,sans-serif}
+body:not([data-tela=menu]) #app{padding-top:48px}
+#barra{position:fixed;top:0;left:0;right:0;height:48px;z-index:9;display:none;pointer-events:none}
+#barra>div{max-width:520px;margin:0 auto;height:100%;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font-weight:700;font-size:15px}
+#barra .ilha{width:112px;height:32px;border-radius:20px;background:#000;box-shadow:0 0 0 1px #ffffff14}#barra span{width:70px}#barra span:last-child{display:flex;justify-content:flex-end;gap:6px;align-items:center}
+body:not([data-tela=menu]) #barra{display:block;background:linear-gradient(#000c,#0000)}
+#inicio{position:fixed;left:50%;translate:-50% 0;bottom:0;width:180px;height:26px;background:none;border:0;z-index:9;display:none;padding:0}
+#inicio::after{content:'';display:block;width:134px;height:5px;margin:14px auto 0;border-radius:3px;background:#fff}
+body:not([data-tela=menu]):not([data-tela=lock]):not([data-tela=hack]) #inicio{display:block}
+#som{top:auto;bottom:34px;right:auto;left:12px}body[data-tela=home] #som,body[data-tela=lock] #som{display:none}
+body:not([data-tela=menu]) header{position:sticky;top:48px;flex-wrap:wrap;gap:4px 12px;padding:6px 16px 10px;border:0;backdrop-filter:blur(16px);background:#000a}
+body:not([data-tela=menu]) header .back{background:none;border:0;color:#3b9bff;font-size:17px;padding:4px 0}
+body:not([data-tela=menu]) header h1{font:700 32px -apple-system,system-ui,sans-serif;width:100%}
+body[data-tela=chat] header h1,body[data-tela=thread] header h1{font-size:17px;width:auto}
+body:not([data-tela=menu]) header:has(.av) .back{font-size:30px;line-height:1}
+body[data-tela=mail] #app>.card,body[data-tela=msgs] #app>.card,body[data-tela=lig] #app>.card{background:#1c1c1e;border:0;border-radius:0;margin:0;border-bottom:1px solid #38383a}
+body[data-tela=mail] header+.card,body[data-tela=msgs] header+.card,body[data-tela=lig] header+.card{border-radius:14px 14px 0 0}
+body:not([data-tela=menu]) .card{border-color:transparent;background:#1c1c1ee6}
+.topo-h{padding:2px 0 0}
+.busca{display:block;margin:18px auto 0;background:#ffffff26;border:0;backdrop-filter:blur(10px);border-radius:20px;padding:4px 16px;font-size:12px}
+.ic{border-radius:15px}
+.doca{border-radius:38px;background:#ffffff24;margin-top:10px}
+.bloq{text-align:center;text-shadow:0 1px 6px #000a}.bloq p{font-size:18px;font-weight:600;margin-top:14px}.bloq .clock{font:700 96px/1 -apple-system,system-ui,sans-serif;margin:0}
+.aviso{display:flex;gap:10px;text-align:left;width:100%;background:#ffffff2b;border:0;backdrop-filter:blur(16px);border-radius:22px;padding:12px;margin-top:10px}.aviso .av,.aviso .ic{width:38px;height:38px;border-radius:10px}.aviso div{flex:1;min-width:0;font-size:13px;line-height:1.35}
+.abrir{display:block;margin:60px auto 0;background:none;border:0;font-weight:600}
+body[data-tela=home] .bolha{bottom:220px}
+body:not([data-tela=menu]) #app.abre{animation:abre .28s cubic-bezier(.2,.8,.2,1)}@keyframes abre{from{opacity:0;transform:scale(.9)}}
+.banner{position:fixed;top:54px;left:50%;translate:-50% 0;width:min(500px,calc(100% - 16px));z-index:11;margin:0;background:#2c2c2eee;animation:desce .4s}@keyframes desce{from{transform:translateY(-140%)}}
+.ligacao{position:fixed;inset:0;z-index:20;background:linear-gradient(#2a2d36,#07070a);display:flex;flex-direction:column;align-items:center;padding:90px 24px 70px;text-align:center}
+.ligacao h2{font:400 34px -apple-system,system-ui,sans-serif}.ligacao .fala{margin-top:40px;font-size:18px;max-width:320px}
+.ligacao div.bts{margin-top:auto;display:flex;gap:110px}.ligacao .bts button{width:74px;height:74px;border-radius:50%;border:0;font-size:12px;font-weight:700}
+#cheia{position:fixed;left:12px;bottom:74px;z-index:8;padding:6px 12px;font-size:12px;border-radius:20px}body[data-tela=home] #cheia,body[data-tela=lock] #cheia{display:none}
+
+/* tela inicial como a de um aparelho */
+.tela-ini{min-height:calc(100vh - 100px);display:flex;flex-direction:column}
+.ic{position:relative;overflow:hidden;width:60px;height:60px}.ic::before{content:'';position:absolute;inset:0;background:linear-gradient(#ffffff38,#fff0 45%)}
+.ic svg{position:relative;width:100%;height:100%}
+.pontos{display:flex;gap:8px;justify-content:center;margin:auto 0 8px;padding-top:16px}.pontos i{width:7px;height:7px;border-radius:50%;background:#fff5}.pontos i:first-child{background:#fff}
+.tela-ini .doca{grid-template-columns:repeat(4,minmax(0,1fr));margin:10px 0 0}
+body[data-tela=home] .bolha{bottom:auto;top:auto;bottom:150px}
+body[data-tela=home] .topo-h{padding:0;margin-bottom:-6px}.topo-h .pill{font-size:12px;padding:4px 12px}.topo-h .tempo{font-size:12px}
+.grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin:0 -16px}.grade button{padding:0;border:0;border-radius:0;aspect-ratio:1;overflow:hidden;background:#111}.grade svg{height:100%;width:177%;margin-left:-38%}
+.lista{background:#1c1c1e;border-radius:14px;margin-bottom:18px}.lista>div{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid #38383a}.lista>div:last-child{border:0}
+.visor{height:58vh;background:#000;border-radius:18px;display:grid;place-items:center;text-align:center;padding:24px;color:#999}
