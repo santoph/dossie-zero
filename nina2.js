@@ -20,7 +20,7 @@ add('Banco').m.push(['sex 16:00','Banco','Compra aprovada: R$ 12,00 na padaria.'
 
 const M2=(t,s,c,id)=>({t,s,c,id});
 N.mail.push(M2('Seu pedido de certidão','Cartório · quarta','Não consta registro de saída do país em nome de LÍVIA MOURA nos documentos apresentados. Procure a Polícia Federal.','certidao'),
- M2('RE: minha filha','Lícia Moura · quinta','Moça, há dois anos só recebo mensagens escritas da Lívia. Ela nunca mais atendeu. Nunca mais mandou áudio. Me ajuda.','helena'),
+ M2('RE: minha filha','Lúcia Moura · quinta','Moça, há dois anos só recebo mensagens escritas da Lívia. Ela nunca mais atendeu. Nunca mais mandou áudio. Me ajuda.','helena'),
  M2('Aviso de acesso','Segurança da conta · sexta 23:52','Novo acesso à sua nuvem a partir de um computador com o nome LUMEN-PC.','acesso'));
 N.drive.push(M2('L.M._cartao_recuperado','recuperado segunda','38 fotos. Nas últimas, a mesma parede de madeira e o mesmo chaveiro amarelo. A última é escura.','cartaoLM'),
  M2('lista_de_horarios.txt','criado quinta','"02:10 ele passa. Carro prata. Não é o Bruno."','horarios'));
@@ -31,7 +31,7 @@ N.notas.push({t:'Diário: seg',senha:'',id:'d1',c:'Achei o cartão da câmera. T
  {t:'🔒 L.M.',senha:'2908',dica:'O aniversário dela (dia e mês). A mãe nunca deixa de postar.',id:'albumLM',c:'Fotos do cartão: a porta de um depósito com o número 3; um casaco dela num prego; um calendário marcado até o dia em que ela "viajou". Na borda de uma foto, refletido num vidro, um homem de óculos segura a câmera.'});
 
 const post=(t,s,c,img)=>({t,s,c,img});
-NINA_POSTS.push(post('licia.moura','29 de agosto','Parabéns, minha Lívia. Onde você estiver. 🕯️',cena('🕯️','#1a1216')),
+NINA_POSTS.push(post('lucia.moura','29 de agosto','Parabéns, minha Lívia. Onde você estiver. 🕯️',cena('🕯️','#1a1216')),
  post('livia.fotografa','há 2 anos','Última publicação: "testando lente nova no depósito"',cena('▦','#15181c')));
 
 // fotos novas: cenas desenhadas e variações escuras
@@ -126,7 +126,7 @@ render();
 const avAntes=av;av=(nome,i=0)=>ST.caso==='nina'&&/^l[ií]via/i.test(String(nome))?`<span class="av" aria-hidden="true">${foto('livia-rosto')}</span>`:avAntes(nome,i);
 N.fotos.push({d:'há 2 anos',t:'Lívia no estúdio Lumen',svg:foto('livia','Lívia segurando uma câmera no estúdio')});
 const p=NINA_POSTS.find(x=>x.t==='livia.fotografa');if(p){p.img=foto('livia','Lívia no estúdio');p.c='Primeiro mês no Lumen 📷'}
-NINA_POSTS.push({t:'licia.moura',s:'há 3 semanas',c:'Dois anos sem ouvir a sua voz, filha. Alguém viu a minha Lívia?',img:`<span class="var" style="filter:grayscale(1) brightness(.75)">${foto('livia','Foto de Lívia publicada pela mãe')}</span>`});
+NINA_POSTS.push({t:'lucia.moura',s:'há 3 semanas',c:'Dois anos sem ouvir a sua voz, filha. Alguém viu a minha Lívia?',img:`<span class="var" style="filter:grayscale(1) brightness(.75)">${foto('livia','Foto de Lívia publicada pela mãe')}</span>`});
 render()})();
 
 // foto da janela (imagem enviada pelo jogador)
