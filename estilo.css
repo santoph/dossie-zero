@@ -127,4 +127,9 @@ body[data-tela=home] #app{padding-bottom:12px}body[data-tela=home] .tela-ini{min
 .chamada .legenda{flex:1;overflow:auto;width:100%;font-size:18px;margin-top:24px}.chamada .legenda p{margin-bottom:10px}
 .chamada .bts{display:flex;gap:40px}.chamada .bts button{width:110px;border:0;border-radius:40px;padding:16px 0;font-weight:700}.chamada .nao{background:#e5342b}.chamada .sim{background:#2fa45f}
 .ouvir{display:block;margin-top:8px;background:none;border:1px solid #5a2228;border-radius:20px;padding:5px 12px;font-size:12px;color:#ff9aa0}
+.mvoltar{background:none;border:0;color:#6ea8ff;font-size:15px;padding:6px 0}
+.mtopo{display:flex;gap:10px;align-items:center;margin:4px 0 14px}.mfoto{width:52px;height:52px;border-radius:50%;overflow:hidden;flex:none}.mfoto svg{width:100%;height:100%}
+.mmsg{max-width:84%;width:fit-content;background:#1c2433;color:#eef;border-radius:16px 16px 16px 4px;padding:9px 12px;margin:6px 0;font-size:14px;line-height:1.4}
+.mmsg.eu{margin-left:auto;background:#2457c5;border-radius:16px 16px 4px 16px}
+.mopc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 40px}.mopc button{border:1px solid #35507a;background:#101826;color:#cfe0ff;border-radius:20px;padding:9px 13px;font-size:13px}.mopc .trava{border-color:#7a5a1f;color:#ffd58a}
 #cheia{display:none!important}
