@@ -34,18 +34,16 @@ function opcoes(){const c=C(),p=P(),m=est(),d=document.createElement('div');d.cl
  if(p.dicas<c.dicas.length)d.append(bt('Estou travado (−10 pontos)',()=>{minha('Estou travado.');dela(c.dicas[p.dicas++]);roda()},'trava'));
  return d}
 TELAS.maya=function(){const m=est();atualiza();
- app.innerHTML='';app.append(bt('‹ Início',()=>ir('home'),'mvoltar'),bt('<span class="mfoto"><img src="img/maya-rosto.jpg" alt=""></span><span><b>Inv. Maya Nogueira</b><br><span class="mut">Polícia Civil · sua parceira</span></span>',()=>folha('Inv. Maya Nogueira',h('<img class="mgrande" src="img/maya.jpg" alt="Maya na porta da delegacia, à noite">')),'mtopo'));
+ app.innerHTML='';app.append(bt(doMenu?'‹ Casos':'‹ Voltar',()=>ir(doMenu?'menu':'home'),'mvoltar'),bt('<span class="mfoto"><img src="img/maya-rosto.jpg" alt=""></span><span><b>Inv. Maya Nogueira</b><br><span class="mut">Polícia Civil · sua parceira</span></span>',()=>folha('Inv. Maya Nogueira',h('<img class="mgrande" src="img/maya.jpg" alt="Maya na porta da delegacia, à noite">')),'mtopo'));
+ if(doMenu){const f=h('<div class="mcasos"></div>');CASOS.forEach(c=>f.append(bt(c.titulo||c.nome||c.id,()=>abrir(c.id,true),c.id===ST.caso?'on':'')));app.append(f)}
  m.msgs.forEach(([eu,t])=>{const b=h(`<div class="mmsg${eu?' eu':''}"></div>`);b.textContent=t;app.append(b)});
  app.append(opcoes());m.lidas=m.msgs.length;salvar();setTimeout(()=>scrollTo(0,document.body.scrollHeight),0)};
-APPS.maya=['Maya',()=>'<span class="ic mayaic"><img src="img/maya-rosto.jpg" alt=""></span>'];
-const ant=render;render=function(){ant();const c=C();if(!c||ST.tela!=='home')return;const p=P();if(!p.livre)return;
- const novas=atualiza();const g=app.querySelector('.apps');if(g&&!p.fim){const n=naoLidas();g.prepend(icone('maya',n));if(novas)toast('Maya mandou mensagem')}
- else if(g)g.prepend(icone('maya',naoLidas()))};
-// Maya em todas as telas dos casos e no menu
-const flutua=render;render=function(){flutua();document.querySelector('.maya-bola')?.remove();const c=C();if(!c||['menu','maya'].includes(ST.tela))return;if(ST.tela==='home'&&app.querySelector('.apps'))return;
- const m=est(),n=m.vistos.length?naoLidas():MAYA.oi[c.id].length;
- const x=bt(`<img src="img/maya-rosto.jpg" alt="">${n?`<i>${n}</i>`:''}`,()=>ir('maya'),'maya-bola');x.setAttribute('aria-label','Falar com a Maya');document.body.append(x)};
+let doMenu=false;
+const abrir=(id,menu)=>{doMenu=menu;ST.caso=id;ir('maya')};
+const linha=render;render=function(){linha();const c=C();if(!c||ST.tela!=='home')return;const p=P();if(!p.livre)return;
+ const topo=app.querySelector('.topo-h');if(!topo)return;const novas=atualiza(),n=naoLidas();
+ topo.querySelector('.pill').after(bt(`<img src="img/maya-rosto.jpg" alt="">Maya${n?`<i>${n}</i>`:''}`,()=>abrir(c.id,false),'pill linha'));if(novas&&!p.fim)toast('Maya mandou mensagem')};
 const menuAntes=TELAS.menu;TELAS.menu=function(){menuAntes();const alvo=app.querySelector('.ghost-card')||app.querySelector('.hero');if(!alvo)return;
- alvo.after(bt('<span class="ghost-mini mayamini"><img src="img/maya-rosto.jpg" alt=""></span><span><b>INV. MAYA</b><br><span class="mut">Sua parceira nos três casos</span></span>',()=>folha('Inv. Maya Nogueira',h('<div><img class="mgrande" src="img/maya.jpg" alt="Maya na porta da delegacia, à noite"><p class="texto">Investigadora da Polícia Civil. Trabalha com você em todos os casos: abra um deles e toque na foto dela.</p></div>')),'card ghost-card'))};
+ alvo.after(bt('<span class="ghost-mini mayamini"><img src="img/maya-rosto.jpg" alt=""></span><span><b>INV. MAYA</b><br><span class="mut">Contato direto com você</span></span>',()=>abrir(CASOS.some(c=>c.id===ST.caso)?ST.caso:CASOS[0].id,true),'card ghost-card'))};
 render();
 })();

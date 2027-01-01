@@ -132,6 +132,7 @@ body[data-tela=home] #app{padding-bottom:12px}body[data-tela=home] .tela-ini{min
 .mmsg.eu{margin-left:auto;background:#2457c5;border-radius:16px 16px 4px 16px}
 .mopc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 40px}.mopc button{border:1px solid #35507a;background:#101826;color:#cfe0ff;border-radius:20px;padding:9px 13px;font-size:13px}.mopc .trava{border-color:#7a5a1f;color:#ffd58a}
 button.mtopo{background:none;border:0;color:inherit;text-align:left;padding:0}.mfoto img,.mayaic img{width:100%;height:100%;object-fit:cover;display:block}.mayaic{overflow:hidden;padding:0}.mgrande{width:100%;border-radius:14px;display:block}
-.maya-bola{position:fixed;left:14px;bottom:84px;width:58px;height:58px;border-radius:50%;padding:0;border:2px solid #d9ae45;background:#101826;z-index:5;box-shadow:0 6px 18px #000a}
-.maya-bola img,.mayamini img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}.maya-bola i{position:absolute;top:-4px;right:-4px;min-width:20px;border-radius:10px;background:#e0313b;color:#fff;font:700 12px/20px sans-serif;font-style:normal}
+.linha{display:inline-flex;align-items:center;gap:6px;margin-left:8px}.linha img{width:22px;height:22px;border-radius:50%;object-fit:cover}.linha i{min-width:18px;border-radius:9px;background:#e0313b;color:#fff;font:700 11px/18px sans-serif;font-style:normal}
+.topo-h .tempo{margin-left:auto}
+.mcasos{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.mcasos button{background:none;border:1px solid #35507a;color:#cfe0ff;border-radius:18px;padding:7px 12px;font-size:12px}.mcasos button.on{background:#2457c5}
 #cheia{display:none!important}
