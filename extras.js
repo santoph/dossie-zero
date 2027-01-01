@@ -38,7 +38,7 @@ vazamento:{hora:'21:30',dia:'quarta-feira',pin:'2019',lock:'Papel de parede do c
  ameaca:'Curioso demais para quem não é da clínica. Apague esse log.',
  provas:['dhcp','catraca','backup','venda','historico','amostra','cancelou','exif']},
 
-quadro:{hora:'10:05',dia:'domingo',pin:'2406',lock:'Dalva: "A senha é o dia de São João, dia e mês."',wall:'Arraiá do Museu 🔥 24/06',
+quadro:{hora:'10:05',dia:'domingo',pin:'2406',lock:'Marlene: "A senha é o dia de São João, dia e mês."',wall:'Arraiá do Museu 🔥 24/06',
  intro:'A moldura está lá. A tela, não é a mesma.',
  mail:[M('Seguro da obra','seguradora · segunda','A apólice cobre roubo com alarme acionado. Sem alarme, não há pagamento.'),M('Visita escolar','escola · terça','Confirmados 30 alunos na quinta. Vão fotografar o acervo.')],
  drive:[M('inventario.xlsx','planilha','"Serra ao Entardecer": rachadura no canto inferior direito da tela, anotada há anos.','ficha'),M('cartaz_arraia.pdf','documento','Sábado, a partir das 19h, no pátio.')],

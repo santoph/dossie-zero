@@ -58,7 +58,7 @@ provas:['dhcp','catraca','backup'],
 final:'Marcos manteve a conta de Henrique ativa e trocou a senha para usá-la como disfarce. Postou uma foto antiga para parecer que estava em Recife, entrou às 23h41 e copiou a base do próprio notebook, para vendê-la. Henrique, apesar do e-mail raivoso, tinha até pedido a desativação.'},
 
 {id:'quadro',cor:'#e09a3e',capa:capa('#6b3a1f','#130f1c','<path d="M0 8Q80 40 160 8T320 8" fill="none" stroke="#f3d27a" stroke-width="1.5"/><path d="M28 19l8 18 9-15zM80 25l8 18 9-17zM205 12l8 18 9-15zM265 24l8 18 9-17z" fill="#e5554e"/><rect x="110" y="42" width="100" height="76" fill="#c2973f"/><rect x="118" y="50" width="84" height="60" fill="#7fa7c9"/><path d="M118 95L145 68 167 90 182 79 202 96V110H118Z" fill="#41603f"/><circle cx="184" cy="63" r="6" fill="#f3d27a"/>'),nivel:'Avançado',titulo:'O quadro da festa',resumo:'O alarme do museu tocou no meio da festa junina. Mas quando o quadro saiu de verdade?',
-contato:'Dalva (curadora)',
+contato:'Marlene (curadora)',
 chat:{
  ini:{msgs:['O quadro "Serra ao Entardecer" foi levado do museu no sábado, durante a festa. O alarme tocou às 22h.','Só que achamos a moldura com uma tela dentro. A polícia diz que é cópia.'],
   opts:[['Quem teve acesso ao quadro na semana?','a'],['Me mande fotos de antes.','b']]},
@@ -66,7 +66,7 @@ chat:{
  b:{msgs:['Estão na galeria: a do catálogo, de segunda, e a da visita escolar, de quinta.','Compare com MUITA atenção. O cofre de documentos abre com o ano de fundação do museu.'],opts:[]}},
 extra:[{precisa:'quinta',label:'A tela de quinta já não tem a rachadura.',msgs:['Meu Deus... então a troca foi ANTES da festa.','O alarme de sábado foi teatro?']}],
 threads:[
- {nome:'Tonho',m:[['sáb 21:40','Tonho','Dona Dalva, vou ali na fogueira 10 minutinhos.'],['sáb 22:03','Tonho','Disparou o alarme! A porta do fundo tá aberta!']]},
+ {nome:'Tonho',m:[['sáb 21:40','Tonho','Dona Marlene, vou ali na fogueira 10 minutinhos.'],['sáb 22:03','Tonho','Disparou o alarme! A porta do fundo tá aberta!']]},
  {nome:'Igor',m:[['qua 09:12','Igor','Vou levar a moldura da Serra pro ateliê, está soltando. Devolvo à tarde.'],['sáb 20:00','Igor','Estou em casa gripado, não vou à festa. Coitado de quem deixar o posto, hein.'],['sáb 22:30','Igor','Soube agora! Esse Tonho é um irresponsável.']]}],
 fotos:[
  {d:'segunda',t:'Foto do catálogo',id:'segunda',svg:quadro(true)},
@@ -78,7 +78,7 @@ registros:[
 ligacoes:[['sáb 21:55','Igor → Tonho','não atendida']],
 notas:[{t:'🔒 Cofre de documentos',senha:'1924',dica:'Ano de fundação (4 números).',id:'recibo',c:'Recibo anexado por engano nas despesas de restauro: 1 tela 60x50 e tintas a óleo. Comprador: Igor M. Data: três semanas antes da festa.'}],
 dicas:['Olhe o canto inferior direito das duas fotos do quadro.','Se a troca foi antes de sábado, quem tirou o quadro do museu?','Há um documento no cofre. O ano está numa placa.'],
-suspeitos:['Tonho, o vigia','Dalva, a curadora','Igor, o restaurador','Um visitante da festa'],culpado:2,
+suspeitos:['Tonho, o vigia','Marlene, a curadora','Igor, o restaurador','Um visitante da festa'],culpado:2,
 provas:['quinta','saida','recibo'],
 final:'Igor comprou material, pintou a cópia e trocou as telas na quarta, quando levou o quadro ao ateliê. Esqueceu a rachadura no canto. No sábado abriu a porta com a chave reserva para forjar o roubo e culpar Tonho. O original estava atrás de um armário no ateliê.'}
 ];

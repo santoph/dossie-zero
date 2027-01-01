@@ -10,13 +10,13 @@ vazamento:[Q('De qual IP saiu o acesso das 23h47?','10.0.0.58','10.0.0.21','10.0
  Q('O que o Léo fazia na hora do vazamento?','Transmitia um jogo de casa','Estava na recepção','Viajava','Usava o servidor'),Q('O que houve com a inscrição do congresso?','Foi cancelada','Foi paga em dobro','Passou para a Paula','Mudou de cidade'),
  Q('Quanto o comprador ofereceu?','R$ 8.000','R$ 3.000','R$ 40.000','R$ 14.600'),Q('Para onde a base foi copiada?','Para um pendrive','Para o e-mail do Henrique','Para a impressora','Para a nuvem da clínica')],
 quadro:[Q('Que marca o quadro original tem?','Rachadura no canto inferior direito','Assinatura no verso','Mancha no céu','Um selo na moldura'),Q('Em que dia a cópia já estava na moldura?','Na quinta','No sábado, às 22h','Na segunda','No domingo'),
- Q('Quem levou o quadro para fora na quarta?','Igor','Tonho','Dalva','A escola'),Q('O sensor do quadro disparou no sábado?','Não','Sim, às 22h','Sim, às 21h40','Disparou duas vezes'),
- Q('Onde Tonho estava quando o alarme tocou?','Na fogueira','No ateliê','Em casa','Na padaria'),Q('O que foi visto atrás do museu?','A moto do Igor','O carro da Dalva','Um caminhão','A bicicleta do Tonho'),
+ Q('Quem levou o quadro para fora na quarta?','Igor','Tonho','Marlene','A escola'),Q('O sensor do quadro disparou no sábado?','Não','Sim, às 22h','Sim, às 21h40','Disparou duas vezes'),
+ Q('Onde Tonho estava quando o alarme tocou?','Na fogueira','No ateliê','Em casa','Na padaria'),Q('O que foi visto atrás do museu?','A moto do Igor','O carro da Marlene','Um caminhão','A bicicleta do Tonho'),
  Q('Quanto o colecionador ofereceu?','R$ 40 mil','R$ 8 mil','R$ 1.924','R$ 100 mil'),Q('O que o Igor comprou antes da festa?','Tela e tintas','Uma moldura nova','Uma chave','Um alarme')]};
 
 // retratos desenhados: mesmo nome, mesmo rosto
 av=(nome,i=0)=>{const n=[...String(nome)].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7);const pele=['#e8b996','#c98e68','#a66f4c','#f0c8a8'][n%4],cab=['#1d1412','#3b2416','#6b4426','#14141a'][(n>>3)%4],fundo=['#5a2f45','#24486b','#3d3166','#1f5a4d','#6b4a22'][(n>>5)%5];
- const mulher=/Nina|Raíssa|Sônia|Paula|Dalva|Célia|paula|raissa|Mãe/.test(nome);
+ const mulher=/Nina|Raíssa|Sônia|Paula|Marlene|Célia|paula|raissa|Mãe/.test(nome);
  return `<span class="av" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" fill="${fundo}"/>${mulher?`<path d="M9 34C7 18 11 6 20 6s13 12 11 28Z" fill="${cab}"/>`:''}<path d="M7 40c1-9 7-11 13-11s12 2 13 11Z" fill="#10131a"/><rect x="17" y="24" width="6" height="7" fill="${pele}"/><ellipse cx="20" cy="18" rx="8" ry="10" fill="${pele}"/><path d="${mulher?'M11 18C11 8 17 7 20 7s10 2 9 12c-4-2-7-5-8-8-2 4-6 6-10 7Z':'M12 16c-1-7 4-10 9-10 5 0 9 3 7 10-1-3-2-5-3-6-3 2-9 2-11 0-1 2-2 3-2 6Z'}" fill="${cab}"/><circle cx="17" cy="19" r="1" fill="#2a1a14"/><circle cx="23" cy="19" r="1" fill="#2a1a14"/><path d="M17 24q3 2 6 0" stroke="#7a3b35" fill="none"/></svg></span>`};
 
 // papel de parede: serra ao entardecer
