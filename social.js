@@ -1,21 +1,21 @@
 // Retrato melhorado: stories com barra, comentários, perfis, explorar e directs
 (()=>{
-const FACE={'nina.alves':'nina','raissa.clicks':'raissa','raissa.m':'raissa','silvio.lumen':'silvio','bruno_drums':'bruno','livia.fotografa':'livia-rosto','dalva.moura':0,'renan.corridas':0};
+const FACE={'nina.alves':'nina','raissa.clicks':'raissa','raissa.m':'raissa','silvio.lumen':'silvio','bruno_drums':'bruno','livia.fotografa':'livia-rosto','licia.moura':0,'renan.corridas':0};
 const rosto=(n,i=0)=>FACE[n]&&ST.caso==='nina'?`<span class="av" aria-hidden="true">${foto(FACE[n])}</span>`:av(n,i);
-const BIO={nina:{'nina.alves':['Fotografia 📷 · mãe da Pipoca','842','391',['raissa.clicks','dalva.moura','livia.fotografa','silvio.lumen']],
+const BIO={nina:{'nina.alves':['Fotografia 📷 · mãe da Pipoca','842','391',['raissa.clicks','licia.moura','livia.fotografa','silvio.lumen']],
  'silvio.lumen':['Diretor @ Estúdio Lumen. A luz certa revela tudo.','1.204','88',['nina.alves','livia.fotografa','raissa.clicks','renan.corridas']],
  'raissa.clicks':['Foto, café e drama ☕','530','612',['nina.alves','silvio.lumen','bruno_drums']],
  'raissa.m':['conta privada (só amigos próximos)','12','9',['nina.alves']],
  'bruno_drums':['Baterista 🥁','977','430',['nina.alves','raissa.clicks']],
- 'livia.fotografa':['Aprendendo a ver 🌿','318','207',['dalva.moura','nina.alves','silvio.lumen']],
- 'dalva.moura':['Mãe da Lívia. Quem souber, me chame. 🕯️','154','61',['livia.fotografa','nina.alves']],
+ 'livia.fotografa':['Aprendendo a ver 🌿','318','207',['licia.moura','nina.alves','silvio.lumen']],
+ 'licia.moura':['Mãe da Lívia. Quem souber, me chame. 🕯️','154','61',['livia.fotografa','nina.alves']],
  'renan.corridas':['Corridas na região 🚗 24h · chama no direct','76','1.390',['nina.alves','livia.fotografa','raissa.clicks','silvio.lumen']]}};
 const COM={nina:{'nina.alves|12 de março':[['raissa.clicks','a dona da casa 😍'],['bruno_drums','saudade dessa bagunça'],['renan.corridas','se precisar de carona pro vet é só chamar 🚗']],
- 'nina.alves|6 de março':[['silvio.lumen','Belo olhar. Me lembra alguém que passou por aqui.'],['dalva.moura','Esse estúdio... você conheceu a minha Lívia? Te mandei e-mail.'],['raissa.clicks','era pra ser meu esse casamento 🙃']],
+ 'nina.alves|6 de março':[['silvio.lumen','Belo olhar. Me lembra alguém que passou por aqui.'],['licia.moura','Esse estúdio... você conheceu a minha Lívia? Te mandei e-mail.'],['raissa.clicks','era pra ser meu esse casamento 🙃']],
  'nina.alves|2 de fevereiro':[['renan.corridas','bonita a janela 👀'],['nina.alves','como você sabe qual é a janela?']],
  'livia.fotografa|há 2 anos':[['silvio.lumen','Cuidado onde aponta essa lente.'],['nina.alves','onde é esse depósito?']],
- 'dalva.moura|29 de agosto':[['nina.alves','um abraço, dona Dalva'],['semrosto_','ela não viajou']],
- 'dalva.moura|há 3 semanas':[['silvio.lumen','Força. Com certeza ela está bem lá fora.']],
+ 'licia.moura|29 de agosto':[['nina.alves','um abraço, dona Lícia'],['semrosto_','ela não viajou']],
+ 'licia.moura|há 3 semanas':[['silvio.lumen','Força. Com certeza ela está bem lá fora.']],
  'raissa.m|sexta 20:44 · Praça':[['semrosto_','você viu a placa. por que ficou calada?']]}};
 const DMS={nina:[['renan.corridas',[['ela','há 2 semanas','Oi! Agora sou eu que faço as corridas do estúdio 👍'],['eu','há 2 semanas','Quem te passou meu número?'],['ela','há 2 semanas','Família 😉'],['ela','terça','Você dorme tarde hein']]],
  ['raissa.clicks',[['ela','sex 22:40','amiga chegou?'],['ela','sex 23:30','vou apagar o que postei. não pergunta.'],['ela','sáb 02:15','me perdoa']]],
