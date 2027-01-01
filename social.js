@@ -1,8 +1,8 @@
 // Retrato melhorado: stories com barra, comentários, perfis, explorar e directs
 (()=>{
-const FACE={'nina.alves':'nina','raissa.clicks':'raissa','raissa.m':'raissa','silvio.lumen':'silvio','bruno_drums':'bruno','livia.fotografa':'livia-rosto','lucia.moura':'lucia-rosto','renan.corridas':'renan-rosto'};
-const rosto=(n,i=0)=>FACE[n]&&ST.caso==='nina'?`<span class="av" aria-hidden="true">${foto(FACE[n])}</span>`:av(n,i);
-const BIO={nina:{'nina.alves':['Fotografia 📷 · mãe da Pipoca','842','391',['raissa.clicks','lucia.moura','livia.fotografa','silvio.lumen']],
+const FACE=window.FACE={'nina.alves':'nina','raissa.clicks':'raissa','raissa.m':'raissa','silvio.lumen':'silvio','bruno_drums':'bruno','livia.fotografa':'livia-rosto','lucia.moura':'lucia-rosto','renan.corridas':'renan-rosto'};
+const rosto=(n,i=0)=>FACE[n]?`<span class="av" aria-hidden="true">${foto(FACE[n])}</span>`:av(n,i);
+const BIO=window.BIO={nina:{'nina.alves':['Fotografia 📷 · mãe da Pipoca','842','391',['raissa.clicks','lucia.moura','livia.fotografa','silvio.lumen']],
  'silvio.lumen':['Diretor @ Estúdio Lumen. A luz certa revela tudo.','1.204','88',['nina.alves','livia.fotografa','raissa.clicks','renan.corridas']],
  'raissa.clicks':['Foto, café e drama ☕','530','612',['nina.alves','silvio.lumen','bruno_drums']],
  'raissa.m':['conta privada (só amigos próximos)','12','9',['nina.alves']],
@@ -10,14 +10,14 @@ const BIO={nina:{'nina.alves':['Fotografia 📷 · mãe da Pipoca','842','391',[
  'livia.fotografa':['Aprendendo a ver 🌿','318','207',['lucia.moura','nina.alves','silvio.lumen']],
  'lucia.moura':['Mãe da Lívia. Quem souber, me chame. 🕯️','154','61',['livia.fotografa','nina.alves']],
  'renan.corridas':['Corridas na região 🚗 24h · chama no direct','76','1.390',['nina.alves','livia.fotografa','raissa.clicks','silvio.lumen']]}};
-const COM={nina:{'nina.alves|12 de março':[['raissa.clicks','a dona da casa 😍'],['bruno_drums','saudade dessa bagunça'],['renan.corridas','se precisar de carona pro vet é só chamar 🚗']],
+const COM=window.COM={nina:{'nina.alves|12 de março':[['raissa.clicks','a dona da casa 😍'],['bruno_drums','saudade dessa bagunça'],['renan.corridas','se precisar de carona pro vet é só chamar 🚗']],
  'nina.alves|6 de março':[['silvio.lumen','Belo olhar. Me lembra alguém que passou por aqui.'],['lucia.moura','Esse estúdio... você conheceu a minha Lívia? Te mandei e-mail.'],['raissa.clicks','era pra ser meu esse casamento 🙃']],
  'nina.alves|2 de fevereiro':[['renan.corridas','bonita a janela 👀'],['nina.alves','como você sabe qual é a janela?']],
  'livia.fotografa|há 2 anos':[['silvio.lumen','Cuidado onde aponta essa lente.'],['nina.alves','onde é esse depósito?']],
  'lucia.moura|29 de agosto':[['nina.alves','um abraço, dona Lúcia'],['semrosto_','ela não viajou']],
  'lucia.moura|há 3 semanas':[['silvio.lumen','Força. Com certeza ela está bem lá fora.']],
  'raissa.m|sexta 20:44 · Praça':[['semrosto_','você viu a placa. por que ficou calada?']]}};
-const DMS={nina:[['renan.corridas',[['ela','há 2 semanas','Oi! Agora sou eu que faço as corridas do estúdio 👍'],['eu','há 2 semanas','Quem te passou meu número?'],['ela','há 2 semanas','Família 😉'],['ela','terça','Você dorme tarde hein']]],
+const DMS=window.DMS={nina:[['renan.corridas',[['ela','há 2 semanas','Oi! Agora sou eu que faço as corridas do estúdio 👍'],['eu','há 2 semanas','Quem te passou meu número?'],['ela','há 2 semanas','Família 😉'],['ela','terça','Você dorme tarde hein']]],
  ['raissa.clicks',[['ela','sex 22:40','amiga chegou?'],['ela','sex 23:30','vou apagar o que postei. não pergunta.'],['ela','sáb 02:15','me perdoa']]],
  ['livia.fotografa',[['ela','há 2 anos','o tio do volante vive perguntando onde eu moro, estranho né'],['eu','há 2 anos','que tio?'],['ela','há 2 anos','deixa pra lá. te conto segunda']]],
  ['semrosto_',[['ela','qui 03:00','apaga a luz antes de olhar pela janela']]]]};

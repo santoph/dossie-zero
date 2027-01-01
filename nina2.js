@@ -71,10 +71,10 @@ const notasBase=TELAS.notas;TELAS.notas=function(){const p=P();C().notas.forEach
 APPS.mapa=['Mapa',()=>ic('#dff3d8','#a9d6f5','<path d="M8 42L24 30 34 38 52 18" fill="none" stroke="#2f6df0" stroke-width="4"/><path d="M40 10a10 10 0 0 1 10 10c0 8-10 18-10 18S30 28 30 20a10 10 0 0 1 10-10Z" fill="#e5342b"/><circle cx="40" cy="20" r="4" fill="#fff"/>')];
 APPS.banco=['Banco',()=>ic('#1f8a70','#0b3d34','<path d="M10 24L30 12l20 12Z" fill="#fff"/><path d="M15 28v14M25 28v14M35 28v14M45 28v14M10 47h40" stroke="#fff" stroke-width="4"/>')];
 const linhaProva=(l,id)=>{const d=h(`<div class="card"><p class="kick">${l[0]}</p><b>${l[1]}</b><p class="mut">${l[2]}</p></div>`);if(id)d.append(marca(id));return d};
-TELAS.mapa=function(){topo('Mapa','home');const pts=[[30,30],[70,55],[110,45],[135,80],[180,95],[245,130],[248,132],[40,60]];
- app.append(h(`<div class="card photo">${S('<path d="M0 60H300M0 120H300M80 0V170M200 0V170" stroke="#2b3140" stroke-width="7"/><polyline points="'+pts.slice(0,7).join(' ')+'" fill="none" stroke="#ff4d55" stroke-width="3" stroke-dasharray="6 4"/>'+pts.slice(0,7).map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="#ff4d55"/>`).join('')+T(245,155,'G3',13,'#ff8a8f')+T(35,20,'Estúdio',11),'#11151d')}</div>`),h('<p class="kick" style="margin-bottom:8px">Sexta-feira, histórico de localização</p>'));
+TELAS.mapa=function(){topo('Mapa','home');const pts=[[30,30],[70,55],[110,45],[135,80],[180,95],[245,130],[248,132],[40,60]],[ini,fim]=C().pontos||['Estúdio','G3'];
+ app.append(h(`<div class="card photo">${S('<path d="M0 60H300M0 120H300M80 0V170M200 0V170" stroke="#2b3140" stroke-width="7"/><polyline points="'+pts.slice(0,7).join(' ')+'" fill="none" stroke="#ff4d55" stroke-width="3" stroke-dasharray="6 4"/>'+pts.slice(0,7).map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="#ff4d55"/>`).join('')+T(245,155,fim,13,'#ff8a8f')+T(35,20,ini,11),'#11151d')}</div>`),h(`<p class="kick" style="margin-bottom:8px">${C().mapaTitulo||'Sexta-feira, histórico de localização'}</p>`));
  C().mapa.forEach(l=>app.append(linhaProva(l,l[1]==='Galpão 3'&&l[0]==='sex 21:04'?'rota':0)))};
-TELAS.banco=function(){topo('Banco','home');app.append(h('<div class="card"><p class="kick">Saldo</p><h3 style="font-size:28px">R$ 214,37</h3></div>'));C().banco.forEach(l=>app.append(linhaProva(l,l[3])))};
+TELAS.banco=function(){topo('Banco','home');app.append(h(`<div class="card"><p class="kick">Saldo</p><h3 style="font-size:28px">${C().saldo||'R$ 214,37'}</h3></div>`));C().banco.forEach(l=>app.append(linhaProva(l,l[3])))};
 const casa2=TELAS.home;TELAS.home=function(){casa2();const g=app.querySelector('.apps');if(g&&C()?.mapa)g.append(icone('mapa'),icone('banco',1))};
 
 // tudo que aparece na tela abre uma ficha de análise
