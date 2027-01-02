@@ -26,18 +26,27 @@ function atualiza(){const c=C(),p=P(),m=est();let n=0;
  if(n)salvar();return n}
 const naoLidas=()=>est().msgs.slice(est().lidas).filter(x=>!x[0]).length;
 const roda=()=>{salvar();render();scrollTo(0,document.body.scrollHeight)};
+let digitando=0;
+function envia(texto,respostas,foco){const m=est();minha(texto);digitando++;roda();if(foco)app.querySelector('.menvia input')?.focus();
+ const id=ST.caso;setTimeout(()=>{digitando--;respostas.forEach(r=>m.msgs.push([0,r]));salvar();if(ST.tela==='maya'&&ST.caso===id){const tinha=document.activeElement?.closest('.menvia'),rasc=app.querySelector('.menvia input')?.value;render();const i=app.querySelector('.menvia input');if(i&&rasc)i.value=rasc;if(tinha)i.focus();scrollTo(0,document.body.scrollHeight)}},700+Math.random()*600)}
 function opcoes(){const c=C(),p=P(),m=est(),d=document.createElement('div');d.className='mopc';
  d.append(bt('O que temos até agora?',()=>{minha('O que temos até agora?');dela(p.provas.length?`${p.provas.length} prova(s): ${p.provas.map(id=>nomeProva(c,id)).join('; ')}.`:'Nada ainda. Comece pelas mensagens e pelas fotos.');roda()}),
   bt('Como você faria?',()=>{minha('Como você faria?');dela(MAYA.metodo[m.met++%MAYA.metodo.length]);roda()}),
   bt('A polícia consegue algo?',()=>{minha('A polícia consegue algo?');dela(MAYA.policia[m.pol++%MAYA.policia.length]);roda()}),
-  bt('Tenho um suspeito',()=>{const f=h('<div class="lista"></div>');c.suspeitos.forEach(s=>f.append(bt(s,()=>{fechar();minha('Acho que foi: '+s);dela(MAYA.suspeito);roda()},'card')));folha('Quem você suspeita?',f)}));
+  bt('E agora?',()=>envia('E agora, o que eu faço?',[proximoPasso(c,p)])),
+  bt('Mostrar uma prova',()=>{if(!p.provas.length)return envia('Quero te mostrar uma prova.',['Você ainda não guardou nenhuma.']);const f=h('<div class="lista"></div>');p.provas.forEach(id=>f.append(bt(nomeProva(c,id),()=>{fechar();envia('Olha essa: '+nomeProva(c,id),[reagePrava(c,id)])},'card')));folha('Qual prova?',f)}),
+  bt('Falar de alguém',()=>{const f=h('<div class="lista"></div>');Object.entries(GENTE[c.id]).forEach(([k,v])=>{const N=k==='mae'?'A mãe':v.match(/^(Dona |Seu |A )?[A-ZÀ-Ú][a-zà-ú]+/)?.[0]||k;f.append(bt(N,()=>{fechar();envia('E sobre '+N+'?',[v])},'card'))});folha('Sobre quem?',f)}),
+  bt('Tenho um suspeito',()=>{const f=h('<div class="lista"></div>');c.suspeitos.forEach(s=>f.append(bt(s,()=>{fechar();m.teoria={nome:s,r:[]};envia('Acho que foi: '+s,['Então me convença. Primeiro: qual o motivo?'])},'card')));folha('Quem você suspeita?',f)}));
  if(p.dicas<c.dicas.length)d.append(bt('Estou travado (−10 pontos)',()=>{minha('Estou travado.');dela(c.dicas[p.dicas++]);roda()},'trava'));
  return d}
 TELAS.maya=function(){const m=est();atualiza();
- app.innerHTML='';app.append(bt(doMenu?'‹ Casos':'‹ Voltar',()=>ir(doMenu?'menu':'home'),'mvoltar'),bt('<span class="mfoto"><img src="img/maya-rosto.jpg" alt=""></span><span><b>Inv. Maya Nogueira</b><br><span class="mut">Polícia Civil · sua parceira</span></span>',()=>folha('Inv. Maya Nogueira',h('<img class="mgrande" src="img/maya.jpg" alt="Maya na porta da delegacia, à noite">')),'mtopo'));
+ app.innerHTML='';document.querySelector('.bolha')?.remove();app.append(bt(doMenu?'‹ Casos':'‹ Voltar',()=>ir(doMenu?'menu':'home'),'mvoltar'),bt('<span class="mfoto"><img src="img/maya-rosto.jpg" alt=""></span><span><b>Inv. Maya Nogueira</b><br><span class="mut">Polícia Civil · sua parceira</span></span>',()=>folha('Inv. Maya Nogueira',h('<img class="mgrande" src="img/maya.jpg" alt="Maya na porta da delegacia, à noite">')),'mtopo'));
  if(doMenu){const f=h('<div class="mcasos"></div>');CASOS.forEach(c=>f.append(bt(c.titulo||c.nome||c.id,()=>abrir(c.id,true),c.id===ST.caso?'on':'')));app.append(f)}
  m.msgs.forEach(([eu,t])=>{const b=h(`<div class="mmsg${eu?' eu':''}"></div>`);b.textContent=t;app.append(b)});
- app.append(opcoes());m.lidas=m.msgs.length;salvar();setTimeout(()=>scrollTo(0,document.body.scrollHeight),0)};
+ if(digitando)app.append(h('<div class="mmsg digitando">digitando…</div>'));
+ app.append(opcoes());
+ const f=h('<form class="menvia"><input type="text" placeholder="Escreva para a Maya" aria-label="Mensagem" autocomplete="off" maxlength="200"><button>Enviar</button></form>');
+ f.onsubmit=e=>{e.preventDefault();const v=f.querySelector('input').value.trim();if(!v)return;envia(v,responde(C(),P(),est(),v),true)};app.append(f);m.lidas=m.msgs.length;salvar();setTimeout(()=>scrollTo(0,document.body.scrollHeight),0)};
 let doMenu=false;
 const abrir=(id,menu)=>{doMenu=menu;ST.caso=id;ir('maya')};
 const linha=render;render=function(){linha();const c=C();if(!c||ST.tela!=='home')return;const p=P();if(!p.livre)return;
@@ -47,3 +56,5 @@ const menuAntes=TELAS.menu;TELAS.menu=function(){menuAntes();const alvo=app.quer
  alvo.after(bt('<span class="ghost-mini mayamini"><img src="img/maya-rosto.jpg" alt=""></span><span><b>INV. MAYA</b><br><span class="mut">Contato direto com você</span></span>',()=>abrir(CASOS.some(c=>c.id===ST.caso)?ST.caso:CASOS[0].id,true),'card ghost-card'))};
 render();
 })();
+// sem a bolha do cliente por cima da conversa
+(()=>{const ant=render;render=function(){ant();if(ST.tela==='maya')document.querySelectorAll('.bolha').forEach(x=>x.remove())}})();

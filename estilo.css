@@ -135,4 +135,5 @@ button.mtopo{background:none;border:0;color:inherit;text-align:left;padding:0}.m
 .linha{display:inline-flex;align-items:center;gap:6px;margin-left:8px}.linha img{width:22px;height:22px;border-radius:50%;object-fit:cover}.linha i{min-width:18px;border-radius:9px;background:#e0313b;color:#fff;font:700 11px/18px sans-serif;font-style:normal}
 .topo-h .tempo{margin-left:auto}
 .mcasos{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.mcasos button{background:none;border:1px solid #35507a;color:#cfe0ff;border-radius:18px;padding:7px 12px;font-size:12px}.mcasos button.on{background:#2457c5}
+.menvia{display:flex;gap:8px;margin:-24px 0 90px}.menvia input{letter-spacing:normal;text-align:left;width:auto;margin:0;flex:1;min-width:0;border-radius:22px;border:1px solid #35507a;background:#0d1420;color:#fff;padding:12px 14px;font-size:15px}.menvia button{border:0;border-radius:22px;background:#2457c5;color:#fff;padding:0 16px;font-size:14px}.digitando{opacity:.6;font-style:italic}
 #cheia{display:none!important}
