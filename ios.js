@@ -50,7 +50,7 @@ const APPS={
  agenda:['Calendário',()=>ic('#ffffff','#f1f1f3',`<text x="30" y="19" text-anchor="middle" font-size="12" font-weight="700" fill="#e5342b" font-family="system-ui">${DIA[ST.caso][0]}</text><text x="30" y="47" text-anchor="middle" font-size="29" font-weight="300" fill="#111" font-family="system-ui">${DIA[ST.caso][1]}</text>`)],
  relogio:['Relógio',()=>ic('#2a2a2e','#000',ponteiros())],
  drive:['Nuvem',()=>ic('#ffffff','#e7f0fb','<path d="M19 43a10 10 0 0 1 0-20 14 14 0 0 1 27 3 8.500 8.500 0 0 1-2 17Z" fill="#2f86f0"/>')],
- notas:['Arquivos',()=>ic('#ffffff','#eceef2','<path d="M9 18a4 4 0 0 1 4-4h11l5 5h18a4 4 0 0 1 4 4v4H9Z" fill="#3aa0f0"/><rect x="9" y="23" width="42" height="23" rx="4" fill="#5cc0ff"/>')],
+ notas:['Notas',()=>ic('#fff7d6','#ffe9a0','<rect x="13" y="11" width="34" height="40" rx="5" fill="#fff"/><rect x="13" y="11" width="34" height="10" rx="4" fill="#f2b705"/><path d="M19 29h22M19 36h22M19 43h14" stroke="#8a8f99" stroke-width="3" stroke-linecap="round"/>')],
  social:['Retrato',()=>ic('#b044d8','#ff8a3d','<rect x="12" y="15" width="36" height="31" rx="10" fill="none" stroke="#fff" stroke-width="4"/><path d="M30 39s-9-5-9-11a4.500 4.500 0 0 1 9-2 4.500 4.500 0 0 1 9 2c0 6-9 11-9 11Z" fill="#fff"/>')],
  pc:['Notebook',()=>ic('#7b8496','#262b36','<rect x="14" y="16" width="32" height="22" rx="3" fill="#0d1118" stroke="#fff" stroke-width="3"/><path d="M8 44h44" stroke="#fff" stroke-width="4" stroke-linecap="round"/>')],
  reg:['Registros',()=>ic('#30343c','#050607','<path d="M9 31h9l5-13 8 26 7-19 4 6h9" fill="none" stroke="#46f58a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>')],
@@ -63,7 +63,7 @@ TELAS.home=function(){const c=C(),p=P();if(!p.livre){ST.tela='lock';return TELAS
  const tela=h('<div class="tela-ini"></div>'),t=h(`<div class="topo-h"><span class="tempo">⧗ ${tempo(p.seg||0)}</span></div>`);t.prepend(bt('‹ Casos',()=>ir('menu'),'pill'));tela.append(t);
  if(p.provas.length>=2&&!p.calou)tela.append(bt(`<span class="kick" style="color:#ff7a80">Número oculto · agora</span><br>${c.ameaca}`,()=>{p.calou=1;salvar();render()},'card notif'));
  const[dia,hoje]=DIA[ST.caso],w=h('<div class="widgets"></div>');
- w.append(bt(`<p class="kick" style="margin-bottom:8px">${dia} · ${c.hora}</p><div class="cal">${'STQQSSD'.split('').map(x=>`<i style="font-style:normal">${x}</i>`).join('')}<span></span><span></span><span></span>${Array.from({length:30},(_,i)=>`<span class="${i+1===hoje?'hoje':''}">${i+1}</span>`).join('')}</div>`,()=>ir('agenda'),'wid'),
+ w.append(bt(`<p class="kick" style="margin-bottom:8px">${dia} · ${c.hora}</p><div class="cal">${'STQQSSD'.split('').map(x=>`<i style="font-style:normal">${x}</i>`).join('')}${'<span></span>'.repeat(ST.caso==='quadro'?1:3)}${Array.from({length:30},(_,i)=>`<span class="${i+1===hoje?'hoje':''}">${i+1}</span>`).join('')}</div>`,()=>ir('agenda'),'wid'),
   bt(`<span class="capinha">${c.capa}</span><small>REPRODUZINDO</small><b>${{nina:'chuva na estrada velha',vazamento:'plantão noturno',quadro:'forró de fim de festa'}[c.id]}</b><span class="mut">toque para ouvir</span>`,()=>document.getElementById('som').click(),'wid'));
  const g=h('<div class="apps"></div>');['social','fotos','cam','mail','agenda','relogio','drive','notas','pc',c.registros&&'reg','ajustes','dossie'].filter(Boolean).forEach(k=>g.append(icone(k,k==='mail'?c.mail.length:k==='dossie'?p.provas.length:0)));
  const d=h('<div class="doca"></div>');d.append(c.ligacoes?icone('lig'):h('<span></span>'),icone('web'),icone('msgs',c.threads.length),icone('chat'));

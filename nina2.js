@@ -41,15 +41,15 @@ const noite=(olho)=>S('<rect x="60" y="20" width="180" height="130" fill="#0d101
 const f=(d,t,svg,id)=>N.fotos.push({d,t,svg,id});
 f('seg 02:11','Recebida: você dormindo',noite(1),'fotoJanela');
 f('ter 02:13','Recebida: a mesma janela, mais perto',noite(0)+'<p class="mut">Ampliada, a lente pegou o reflexo de um carro prata.</p>','reflexo');
-f('qui 01:58','A rua, vista da sua janela',im('serra','filter:brightness(.22) contrast(1.5) grayscale(1)'),'rua');
+f('qui 01:58','A vista da sua janela',im('serra','filter:brightness(.5) contrast(1.3) grayscale(1)'),'rua');
 f('sex 16:40','Print: agenda do Sílvio',papel(['SEX 18h fechar','SEX 19h30 ligar p/ N.','SEX 21h G3','SÁB 02h buscar lona']),'agendaS');
 f('qua 15:02','Armário do fundo',papel(['CAIXA L.M.','câmera · crachá · 1 brinco','NÃO ABRIR'],'#6b5236','#f4ead6'),'armario');
 f('há 2 anos','Cartão-postal "de Lisboa"',papel(['LISBOA 🇵🇹','"Tô ótima, não me procura"','carimbo: Correios · MG'],'#d9c9a0'),'postalF');
 f('recuperada','Parede de blocos',im('galpao','filter:brightness(.35) sepia(1) hue-rotate(-40deg) saturate(2)'),'blocos');
 f('recuperada','Chaveiro, de novo',im('chaveiro','filter:grayscale(1) contrast(1.6) brightness(.6)'),'chave2');
 f('qua 12:10','Raíssa no estúdio',im('raissa','filter:saturate(.7)'));f('sex 20:49','Bruno no show (enviada por ele)',im('show','filter:contrast(1.1)'),'showF');
-f('sex 21:01','Sofá do Sílvio (print da rede)',im('tv','filter:brightness(.7)'),'tvF');f('ter 10:00','Caio dormindo no sofá',im('caio','filter:brightness(.8)'));
-f('dom','Pipoca dormindo',im('pipoca','filter:brightness(.6) sepia(.3)'));f('qui 23:59','Foto tremida, sem foco',im('galpao','filter:blur(6px) brightness(.4)'));
+f('sex 21:01','Sofá do Sílvio (print da rede)',im('tv','filter:brightness(.7)'),'tvF');f('ter 10:00','Selfie do Caio',im('caio','filter:brightness(.8)'));
+f('dom','Pipoca à noite',im('pipoca','filter:brightness(.6) sepia(.3)'));f('qui 23:59','Foto tremida, sem foco',im('galpao','filter:blur(6px) brightness(.4)'));
 
 N.mapa=[['sex 18:05','Estúdio Lumen','Saída registrada'],['sex 19:38','Casa','Recebe ligação do final 4471'],['sex 20:31','Carro prata visto saindo do centro','compartilhado por vizinho'],['sex 20:44','Ponto de ônibus da Praça','parado 6 min'],['sex 20:58','Estrada Velha, km 4','em movimento, como passageira'],['sex 21:04','Galpão 3','conectou ao Wi-Fi GALPAO3'],['sex 21:16','Galpão 3','desligamento manual'],['sáb 01:10','Aparelho religado no Estúdio Lumen','alguém deixou o celular na bolsa']];
 N.banco=[['qui 09:12','Pix recebido · L. MOURA','R$ 0,01 · mensagem: "o G3"','pix'],['qui 14:40','Padaria','− R$ 9,50'],['sex 16:00','Padaria','− R$ 12,00'],['sex 20:46','Aplicativo de corrida','cancelada pelo passageiro'],['sex 23:52','Tentativa de acesso','bloqueada · LUMEN-PC']];

@@ -33,7 +33,7 @@ const temFala=(c,p)=>c.extra.filter((x,k)=>p.provas.includes(x.precisa)&&!p.extr
 function marca(id){const p=P();const b=bt('',()=>{const i=p.provas.indexOf(id);i<0?p.provas.push(id):p.provas.splice(i,1);toast(i<0?'Adicionado ao dossiê':'Removido do dossiê');salvar();pinta()},'ev');
  function pinta(){const on=p.provas.includes(id);b.textContent=on?'✓ No dossiê':'+ Marcar como prova';b.classList.toggle('on',on)}pinta();return b}
 function nomeProva(c,id){for(const t of c.threads)for(const m of t.m)if(m[3]===id)return `Mensagem de ${t.nome}: "${m[2].slice(0,60)}…"`;
- const listas=[['Foto',c.fotos],['Registro',c.registros||[]],['Arquivo',c.notas],['E-mail',c.mail],['Nuvem',c.drive],['Rede social',c.social],['Navegador',c.web],['Notebook',[...c.pc.arquivos,...c.pc.lixeira,...c.pc.web]]];
+ const listas=[['Foto',c.fotos],['Registro',c.registros||[]],['Nota',c.notas],['E-mail',c.mail],['Nuvem',c.drive],['Rede social',c.social],['Navegador',c.web],['Notebook',[...c.pc.arquivos,...c.pc.lixeira,...c.pc.web]]];
  for(const [n,l] of listas){const x=l.find(y=>y.id===id);if(x)return n+': '+String(x.t).replace('🔒 ','')}return id}
 function item(x,extra=''){const d=h(`<div class="card">${extra}<b>${x.t}</b><p class="mut">${x.s}</p><p style="margin-top:6px;overflow-wrap:anywhere">${x.c}</p></div>`);if(x.id)d.append(marca(x.id));return d}
 function dock(){const c=C(),p=P();const n=h('<nav aria-label="Navegação"></nav>');
@@ -109,7 +109,7 @@ thread(){const t=C().threads[ST.arg],p=P();topo(t.nome,'msgs',av(t.nome,ST.arg))
 fotos(){topo('Galeria','home');C().fotos.forEach(f=>{const d=h(`<div class="card photo">${f.svg}<div class="leg"><b>${f.t}</b><br><span class="mut">${f.d}</span><br></div></div>`);if(f.id)d.lastElementChild.append(marca(f.id));app.append(d)});dock()},
 lig(){topo('Ligações','home');C().ligacoes.forEach(([a,b,c],i)=>app.append(h(`<div class="card row">${av(b,i)}<div><b>${b}</b><p class="mut">${a} · ${c}</p></div></div>`)));dock()},
 reg(){topo('Registros','home');C().registros.forEach(r=>{const d=h(`<div class="card"><h3>${r.t}</h3><table>${r.l.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('')}</table></div>`);if(r.id)d.append(marca(r.id));app.append(d)});dock()},
-notas(){topo('Arquivos','home');const p=P();C().notas.forEach(n=>{const ch=ST.caso+':'+n.id,aberta=p.abertas.includes(ch);const d=h(`<div class="card"><p class="kick">${aberta?'Aberto':'Protegido por senha'}</p><h3 style="font-size:22px">${n.t.replace('🔒 ','')}</h3></div>`);
+notas(){topo('Notas','home');const p=P();C().notas.forEach(n=>{const ch=ST.caso+':'+n.id,aberta=p.abertas.includes(ch);const d=h(`<div class="card"><p class="kick">${aberta?'Aberto':'Protegido por senha'}</p><h3 style="font-size:22px">${n.t.replace('🔒 ','')}</h3></div>`);
  if(aberta){d.append(h(`<p style="margin:8px 0">${n.c}</p>`),marca(n.id))}else{const f=h(`<form><p class="mut">${n.dica}</p><input type="text" id="senha-${n.id}" inputmode="numeric" autocomplete="off" aria-label="Senha" placeholder="••••" maxlength="6"><button class="pri">Destrancar</button></form>`);
   f.onsubmit=e=>{e.preventDefault();if(f.querySelector('input').value.trim()===n.senha){p.abertas.push(ch);salvar();render();toast('Arquivo aberto')}else toast('Senha incorreta. Procure mais pistas.')};d.append(f)}app.append(d)});dock()},
 dossie(){const c=C(),p=P();topo('Seu dossiê','home');if(!p.provas.length)app.append(h('<div class="card"><h3>Quadro vazio</h3><p class="mut">Toque em "Marcar como prova" no que achar importante.</p></div>'));

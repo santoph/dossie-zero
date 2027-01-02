@@ -146,4 +146,7 @@ body[data-tela=menu] #som{position:absolute;top:46px;right:10px;left:auto;bottom
 .mayamini{overflow:hidden;border-radius:50%}.mayamini img{width:100%;height:100%;object-fit:cover;display:block}
 body[data-tela=menu] #app{padding-top:52px}
 body[data-tela=menu] #som{top:10px;right:130px}
+.mes{padding:0 10px}.mes h2{font-size:18px;margin:0 0 8px}.mes .grade{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.mes .grade i{font-style:normal;font-size:12px;opacity:.6}
+.mes .dia{position:relative;background:none;border:0;color:#eef;border-radius:50%;aspect-ratio:1;font-size:14px;padding:0}.mes .dia.hoje{background:#e0383e}.mes .dia.sel{outline:2px solid #6ea8ff}.mes .dia u{position:absolute;bottom:5px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#ffd166}
+.comp{display:flex;gap:12px;background:#141b28;border-radius:12px;padding:11px 12px;margin:7px 0;font-size:14px}.comp b{width:82px;flex:none;font-size:13px}.comp small{opacity:.65;font-weight:400}
 #cheia{display:none!important}
