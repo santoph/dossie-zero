@@ -1,6 +1,6 @@
 // a parceira: Investigadora Maya Nogueira, Polícia Civil
 const MAYA={
- oi:{nina:['Sr. Zero? Investigadora Maya Nogueira, Polícia Civil. Não pergunte como achei seu contato.','O caso da Lívia parou na minha mesa como "saiu porque quis". Eu não acredito.','Você entra no celular. Eu cuido da rua. O que você achar aí não vale como prova sozinho: eu preciso de caminho para pedir ao juiz.'],
+ oi:{nina:['Sr. Zero? Investigadora Maya Nogueira, Polícia Civil. Não pergunte como achei seu contato.','A Nina não voltou. Há dois anos, outra moça do mesmo estúdio, a Lívia, foi arquivada como "saiu porque quis". Não acredito em coincidência.','Você entra no celular. Eu cuido da rua. O que você achar aí não vale como prova sozinho: eu preciso de caminho para pedir ao juiz.'],
   vazamento:['Maya de novo. A empresa quer achar um culpado até sexta, e culpado rápido costuma ser o errado.','Anote sempre horário e origem de cada coisa. Sem isso a prova morre na audiência.'],
   quadro:['Cidade pequena, quadro sumido e todo mundo com opinião. Sou eu, Maya.','Não me traga fofoca. Traga horário, dinheiro e quem tinha a chave.']},
  marcos:[
@@ -51,7 +51,7 @@ let doMenu=false;
 const abrir=(id,menu)=>{doMenu=menu;ST.caso=id;ir('maya')};
 const linha=render;render=function(){linha();const c=C();if(!c||ST.tela!=='home')return;const p=P();if(!p.livre)return;
  const topo=app.querySelector('.topo-h');if(!topo)return;const novas=atualiza(),n=naoLidas();
- topo.querySelector('.pill').after(bt(`<img src="img/maya-rosto.jpg" alt="">Maya${n?`<i>${n}</i>`:''}`,()=>abrir(c.id,false),'pill linha'));if(novas&&!p.fim)toast('Maya mandou mensagem')};
+ topo.querySelector('.pill').after(bt(`<img src="img/maya-rosto.jpg" alt="">Maya${n?`<i>${n}</i>`:''}`,()=>abrir(c.id,false),'pill mpill'));if(novas&&!p.fim)toast('Maya mandou mensagem')};
 const menuAntes=TELAS.menu;TELAS.menu=function(){menuAntes();const alvo=app.querySelector('.ghost-card')||app.querySelector('.hero');if(!alvo)return;
  alvo.after(bt('<span class="ghost-mini mayamini"><img src="img/maya-rosto.jpg" alt=""></span><span><b>INV. MAYA</b><br><span class="mut">Contato direto com você</span></span>',()=>abrir(CASOS.some(c=>c.id===ST.caso)?ST.caso:CASOS[0].id,true),'card ghost-card'))};
 render();

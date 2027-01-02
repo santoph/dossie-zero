@@ -32,7 +32,7 @@ provas:['cartao','ultima','nota'],
 final:'Sílvio usou um segundo número para atrair Nina ao galpão: queria as cópias das notas. Confrontada com o chaveiro, a polícia foi ao Galpão 3 e encontrou Nina trancada numa sala, assustada, mas bem. Bruno estava no show e a briga com Raíssa era só trabalho.'},
 
 {id:'vazamento',cor:'#35b6a8',capa:capa('#0d4a52','#0b1220','<g fill="#46d39a" font-family="monospace" font-size="11" opacity=".75"><text x="16" y="26">23:47 login OK 10.0.0.58</text><text x="16" y="48">23:52 export pacientes.sql</text><text x="16" y="70">00:03 logout</text></g><rect x="220" y="62" width="58" height="46" rx="7" fill="#ffc247"/><path d="M232 62V48a17 17 0 0 1 34 0v4" fill="none" stroke="#ffc247" stroke-width="7"/><circle cx="249" cy="84" r="6" fill="#0b1220"/>'),nivel:'Intermediário · computação forense',titulo:'Acesso das 23h47',resumo:'Os dados de pacientes de uma clínica vazaram. Siga os logs.',
-contato:'Dra. Sônia (diretora)',
+contato:'Dra. Regina (diretora)',
 chat:{
  ini:{msgs:['Boa noite. A base de pacientes da clínica foi copiada na terça à noite.','O log mostra o usuário do Henrique, nosso ex-TI, demitido há um mês. Já quero denunciar ele.'],
   opts:[['Calma. Usuário não é pessoa. Vou ver os logs.','a'],['A conta dele não foi desativada?','b']]},

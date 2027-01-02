@@ -132,8 +132,18 @@ body[data-tela=home] #app{padding-bottom:12px}body[data-tela=home] .tela-ini{min
 .mmsg.eu{margin-left:auto;background:#2457c5;border-radius:16px 16px 4px 16px}
 .mopc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 40px}.mopc button{border:1px solid #35507a;background:#101826;color:#cfe0ff;border-radius:20px;padding:9px 13px;font-size:13px}.mopc .trava{border-color:#7a5a1f;color:#ffd58a}
 button.mtopo{background:none;border:0;color:inherit;text-align:left;padding:0}.mfoto img,.mayaic img{width:100%;height:100%;object-fit:cover;display:block}.mayaic{overflow:hidden;padding:0}.mgrande{width:100%;border-radius:14px;display:block}
-.linha{display:inline-flex;align-items:center;gap:6px;margin-left:8px}.linha img{width:22px;height:22px;border-radius:50%;object-fit:cover}.linha i{min-width:18px;border-radius:9px;background:#e0313b;color:#fff;font:700 11px/18px sans-serif;font-style:normal}
+.mpill{display:inline-flex;align-items:center;gap:6px;margin-left:8px}.mpill img{width:22px;height:22px;border-radius:50%;object-fit:cover}.mpill i{min-width:18px;border-radius:9px;background:#e0313b;color:#fff;font:700 11px/18px sans-serif;font-style:normal}
 .topo-h .tempo{margin-left:auto}
 .mcasos{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.mcasos button{background:none;border:1px solid #35507a;color:#cfe0ff;border-radius:18px;padding:7px 12px;font-size:12px}.mcasos button.on{background:#2457c5}
 .menvia{display:flex;gap:8px;margin:-24px 0 90px}.menvia input{letter-spacing:normal;text-align:left;width:auto;margin:0;flex:1;min-width:0;border-radius:22px;border:1px solid #35507a;background:#0d1420;color:#fff;padding:12px 14px;font-size:15px}.menvia button{border:0;border-radius:22px;background:#2457c5;color:#fff;padding:0 16px;font-size:14px}.digitando{opacity:.6;font-style:italic}
+body:has(.bolha) #app{padding-bottom:170px}
+body[data-tela=menu] #cheia{position:absolute;top:10px;right:10px;left:auto;bottom:auto}
+body[data-tela=menu] #som{position:absolute;top:46px;right:10px;left:auto;bottom:auto}
+.acoes-rede{display:flex;gap:8px;margin:10px 0}.acoes-rede button{flex:1;margin:0}
+.dmfake{display:flex;flex-direction:column;gap:6px}.dmfake .resp{align-self:stretch;text-align:left;border:1px solid #35507a;background:#101826;color:#cfe0ff;border-radius:14px;padding:11px 13px;font-size:14px}
+.meus{padding:0 14px 8px;font-size:13px}.meus p{margin:3px 0}.meus .rep{padding-left:14px;opacity:.85}
+.evt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#141b28;color:#eef;border:1px solid #2a3650;border-radius:14px;padding:12px;margin:8px 0;font-size:14px}.evt b{width:26px;height:26px;flex:none;border-radius:50%;display:grid;place-items:center;background:#2a3650}.evt.posto{border-color:#8f77ff}.evt.posto b{background:#6b4fd8}.evt.ok b{background:#2f9e5b}
+.mayamini{overflow:hidden;border-radius:50%}.mayamini img{width:100%;height:100%;object-fit:cover;display:block}
+body[data-tela=menu] #app{padding-top:52px}
+body[data-tela=menu] #som{top:10px;right:130px}
 #cheia{display:none!important}
